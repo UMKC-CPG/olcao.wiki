@@ -11,3 +11,5 @@ Due to the access to the latest versions of perl and having `sudo` rights, insta
 * type `install Math::MatrixReal` to install that library.
 * Exit cpan by typing `exit`.
 * Check for correct installation by issuing the commands `perl -e "use Math::MatrixReal"`. If you do not see any error messages, you have successfully installed that module. 
+
+##### Installation on a cluster or other HPC resources
