@@ -10,7 +10,7 @@ The full requirements of the OLCAO package are as follow:
 * Inline::C
 * Math::MatrixReal
 
-Note that OLCAO requires Perl 5.8.8 or later. For a quick guide to installing Perl libraries, visit [[this page]].
+Note that OLCAO requires Perl 5.8.8 or later. For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation).
 
 ##### Other requirements:
 
