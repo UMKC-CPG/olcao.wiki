@@ -1,6 +1,4 @@
-Welcome to the olcao wiki!
-
-## Welcome to the OLCAO wiki!
+### Welcome to the OLCAO wiki!
 
 **OLCAO** stands for **O**rthagonalized **L**inear **C**ombination of **A**tomic **O**rbitals. It is a [Density Functional Theory (DFT)](http://en.wikipedia.org/wiki/Density_functional_theory) based *ab initio* method that utilizes Gaussian type orbitals (GTO) as a basis to provide fast and accurate description of the electronic structure and optical properties of a wide variety of condensed matter and biological systems. OLCAO has been developed over the last 30 years at the University of Missouri-Kansas City, under the guidance of professor [Wai-Yim Ching](http://cas.umkc.edu/physics/faculty/ching.shtml) the head of [Electronic Structure Group](http://cas.umkc.edu/physics/ching/).
 
