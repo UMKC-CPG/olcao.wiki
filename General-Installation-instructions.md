@@ -18,4 +18,4 @@ Note that OLCAO requires Perl 5.8.8 or later. For a quick guide to installing Pe
 * gawk
 * lapack and blas libraries
 
-Finally, the package also requires a custom install of HDF5. The typical HDF5 install is not optimized for Fortran, so even if your cluster has such an install, we recommend reinstalling, following [[this guide]].
+Finally, the package also requires a custom install of HDF5. The typical HDF5 install is not optimized for Fortran, so even if your cluster has such an install, we recommend installing it for yourself following [[this guide]].
