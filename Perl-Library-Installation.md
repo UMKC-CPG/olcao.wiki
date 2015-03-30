@@ -14,4 +14,17 @@ Due to the access to the latest versions of perl and having `sudo` rights, insta
 
 ##### Installation on a cluster or other HPC resources
 
-coming soon.
+First, you have to check that you have Perl version 5.8.8 or later. Type `perl -version` to see which version you have. If you have an older version of Perl, then you can install a local copy in many way. My recommendation is using [Perlbrew](http://perlbrew.pl). make sure to follow all their instructions, and test it by rerunning the command above after you've finished.
+
+Now you are ready to install the perl libraries needed. Follow these steps:
+
+* Download the [Inline](http://search.cpan.org/~sisyphus/Inline/Inline.pod) and [MatrixReal](http://search.cpan.org/~leto/Math-MatrixReal-2.12/lib/Math/MatrixReal.pm) libraries by clicking on the **tar.gz** link on the right side of each page.
+* Transfer the tar balls to the cluster, and untar then using `tar -zxvf <fileName>.tar.gz`
+* Go to each directory, and create the make file `perl Makefile.PL PREFIX=$HOME`. This will install the files in your home directory.
+* Then `make` and `make install`. 
+* We now need to add the newly installed libraries on the perl's library path. Go to the .bashrc (or .profile) file in your home directory and add `export PERL5LIB=$HOME/lib/perl5/:$PERL5LIB` to that file. 
+* `source .bashrc (or .profile)` and `perl -e "use Math::MatrixReal"` to test the installation.
+
+##### Some Possible Issues
+
+* Make sure that the libraries are in the path. sometimes they install to different locations such as `$HOME/perl5` etc. You have to add the **lib** directory in that installation location to the PERL5LIB path as shown above.
