@@ -5,3 +5,5 @@
 Presently, under professor [Paul Rulis](http://cas.umkc.edu/physics/faculty/rulis.shtml) the head of [Computational Physics Group](https://sites.google.com/site/umkccpg/), this package is under heavy development to extend it's capabilities and update the code to the standards of the 21st century. Current development effort is focused on making the package capable of running in parallel, adding additional functionals to the system (such as GGA), just to name a few.
 
 This wiki is meant to be used to install and use the OLCAO package. The physics and interpretations of the calculation are mostly glossed over but not explained in great detail to keep the document short.
+
+For general installation instructions, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-instructions).
