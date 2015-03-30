@@ -2,19 +2,19 @@
 
 The full requirements of the OLCAO package are as follow:
 
-##### Compilers:
+###### Compilers:
  
 * A C compiler
 * A Fortran compiler capable of compiling Fortran 90/95.
 
-##### Perl libraries:
+###### Perl libraries:
 
 * Inline::C
 * Math::MatrixReal
 
 Note that OLCAO requires Perl 5.8.8 or later. For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation).
 
-##### Other requirements:
+###### Other requirements:
 
 * zlib library
 * gawk
