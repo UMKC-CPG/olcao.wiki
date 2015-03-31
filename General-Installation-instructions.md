@@ -34,7 +34,6 @@ Once you have a local copy, you may install OLCAO as follows:
 * Go to the **distib** folder in the olcao directory, and issue the command `../configure FC=h5fc --prefix=$OLCAO_DIR` notice the double dots before configure.
 * After the configuration, make using `make FC=h5fc LDFLAGS=”-L/usr/lib –llapack –lblas”`. There are a few important things to note here. In this particular example, the lapack and blas libraries were located in the `/usr/lib` directory. You must find where they are installed and point to them based on your system. furthermore, many clusters come with the `ifort` Fortran compiler, which typically comes with the Math Kernel Library (mkl). mkl comes with a very optimized versions of lapack and blas backed in, so you want to use it instead of those libraries if you have access to it.
 * finally, `make` and `unpackOLCAODD`.
-* finally finally, add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib:$HOME/include:/usr/lib` to your .bashrc file.
-
+* finally finally, add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib:$HOME/include:/usr/lib` to your .bashrc file. Here, you are adding the location of the dynamic libraries (lapack and blas, or mkl) to the library path. So you have to change the `/usr/lib` part to the location of those libraries on your system.
 
 This should be all the things you need to install the olcao package. Happy computing!
