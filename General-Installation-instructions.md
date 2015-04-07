@@ -42,8 +42,8 @@ This should be all the things you need to install the olcao package. Happy compu
 
 If you've used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple. Do the following steps:
 
-* Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add github.com/UMKC-CPG/olcao.git olcao`.
-* Pull the newest changes `git pull`. This should show you all the changes (if any).
+* Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `origin github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add github.com/UMKC-CPG/olcao.git olcao`.
+* Pull the newest changes `git fetch origin`. This should show you all the changes (if any).
 * If there are changes and you wish to install them, go to the **distrib** directory, and `make FC=h5fc LDFLAGS=”-L/usr/lib –llapack –lblas”` where again the location of the libraries are changed to match your system and needs.
 * Follow this by `make install`.
 
