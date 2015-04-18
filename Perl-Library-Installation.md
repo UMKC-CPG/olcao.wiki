@@ -22,8 +22,7 @@ Now you are ready to install the perl libraries needed. Follow these steps:
 
 * Download the [Inline](http://search.cpan.org/~sisyphus/Inline/Inline.pod) and [MatrixReal](http://search.cpan.org/~leto/Math-MatrixReal-2.12/lib/Math/MatrixReal.pm) libraries by clicking on the **tar.gz** link on the right side of each page.
 * Transfer the tar balls to the cluster, and untar them using `tar -zxvf fileName` where fileName is the name of the file you're trying to untar.
-* Go to each directory created after the untaring process, and create the make file `perl Makefile.PL PREFIX=$HOME`. This will install the files in your home directory.
-* Then `make` and `make install`. 
+* For each directory created after the untaring process do the following: go to that directory and create the make file `perl Makefile.PL PREFIX=$HOME`. This will install the files in your home directory. Then `make` and `make install`. 
 * We now need to add the newly installed libraries on the perl's library path. Go to the .bashrc (or .profile) file in your home directory and add `export PERL5LIB=$HOME/lib/perl5/:$PERL5LIB` to that file. 
 * `source .bashrc (or .profile)` and `perl -e "use Math::MatrixReal"` to test the installation.
 
