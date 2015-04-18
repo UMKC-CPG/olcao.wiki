@@ -21,7 +21,7 @@ First, you have to check that you have Perl version 5.8.8 or later. Type `perl -
 Now you are ready to install the perl libraries needed. Follow these steps:
 
 * Download the [Inline](http://search.cpan.org/~sisyphus/Inline/Inline.pod) and [MatrixReal](http://search.cpan.org/~leto/Math-MatrixReal-2.12/lib/Math/MatrixReal.pm) libraries by clicking on the **tar.gz** link on the right side of each page.
-* Transfer the tar balls to the cluster, and untar then using `tar -zxvf <fileName>.tar.gz`
+* Transfer the tar balls to the cluster, and untar them using `tar -zxvf <fileName>.tar.gz`
 * Go to each directory, and create the make file `perl Makefile.PL PREFIX=$HOME`. This will install the files in your home directory.
 * Then `make` and `make install`. 
 * We now need to add the newly installed libraries on the perl's library path. Go to the .bashrc (or .profile) file in your home directory and add `export PERL5LIB=$HOME/lib/perl5/:$PERL5LIB` to that file. 
