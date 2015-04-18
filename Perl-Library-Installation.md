@@ -1,6 +1,8 @@
 Perl libraries have typically been the source of the most headache in a typical OLCAO install, typically due to the usage of very old versions of Perl on most clusters or HPC resources. Luckily, we have developed workarounds for most of the common issues.
 
-##### Installation on a personal Linux or OS X machine
+There are two common cases for the installation of Perl libraries: on a personal computer (such as ubuntu in virtual box), or on a cluster (such as Sirius at UMKC, or Lewis cluster at MU). Follow either option **A** or **B** below.
+
+##### A) Installation on a personal Linux or OS X machine
 
 Due to the access to the latest versions of perl and having `sudo` rights, installation of Perl libraries in a personal computer is very straight forward. 
 
@@ -12,7 +14,7 @@ Due to the access to the latest versions of perl and having `sudo` rights, insta
 * Exit cpan by typing `exit`.
 * Check for correct installation by issuing the commands `perl -e "use Math::MatrixReal"`. If you do not see any error messages, you have successfully installed that module. 
 
-##### Installation on a cluster or other HPC resources
+##### B) Installation on a cluster or other HPC resources
 
 First, you have to check that you have Perl version 5.8.8 or later. Type `perl -version` to see which version you have. If you have an older version of Perl, then you can install a local copy in many way. My recommendation is using [Perlbrew](http://perlbrew.pl). make sure to follow all their instructions, and test it by rerunning the command above after you've finished.
 
