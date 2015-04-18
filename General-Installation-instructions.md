@@ -24,7 +24,7 @@ Finally, the package also requires a custom install of HDF5. The typical HDF5 in
 
 #### Installing OLCAO
 
-After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>`. You may also rename the default `olcao` directory.
+After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>`. You may also rename the default `olcao` directory.
 
 Once you have a local copy, you may install OLCAO as follows:
 
