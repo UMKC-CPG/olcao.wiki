@@ -1,6 +1,6 @@
 Perl libraries have typically been the source of the most headache in a typical OLCAO install, typically due to the usage of very old versions of Perl on most clusters or HPC resources. Luckily, we have developed workarounds for most of the common issues.
 
-There are two common cases for the installation of Perl libraries: on a personal computer (such as ubuntu in virtual box), or on a cluster (such as Sirius at UMKC, or Lewis cluster at MU). Follow either option **A** or **B** below.
+There are two common cases for the installation of Perl libraries: For installing on a personal computer (such as ubuntu in virtual box) follow Option **A**. For installation on a cluster (such as Sirius at UMKC, or Lewis cluster at MU) follow option **B** below.
 
 ##### A) Installation on a personal Linux or OS X machine
 
