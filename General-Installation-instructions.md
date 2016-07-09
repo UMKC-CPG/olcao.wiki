@@ -2,25 +2,27 @@
 
 The full requirements of the OLCAO package are as follow:
 
-###### Compilers:
+###### Compilers and build environment:
  
 * A C compiler
 * A Fortran compiler capable of compiling Fortran 90/95.
+* The cmake (version >= 3) and GNU make programs.
 
-###### Perl libraries:
+###### Perl and Perl libraries:
 
+* Perl (version 5.8.8 or later)
 * Inline::C
 * Math::MatrixReal
 
-Note that OLCAO requires Perl 5.8.8 or later. For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation).
+For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline". This will store the compiled Inline C code. If you don't create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a lot of .Inline directories, one for each job you run and they would all contain exactly the same thing.
 
 ###### Other requirements:
 
+* Linear algebra libraries (liblapack and libblas, mkl, atlas, etc.)
+* HDF5 (including Fortran interface and deflate filter)
 * zlib library
-* gawk
-* lapack and blas libraries
 
-Finally, the package also requires a custom install of HDF5. The typical HDF5 install is not optimized for Fortran, so even if your cluster has such an install, we recommend installing it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide).
+If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide).
 
 #### Installing OLCAO
 
@@ -28,23 +30,26 @@ After all the dependencies above have been installed, we can now install the OLC
 
 Once you have a local copy, you may install OLCAO as follows:
 
-* In your home directory ($HOME), create a `scratch` directory. Note that if you are on a cluster which uses separate disks for large file storage, your `scratch` directory must be created there. Also in your $HOME, create a `.Inline` directory. Note the capitalization of the "I".
-* Go to the olcao directory, (e.g. `$HOME/olcao`). Edit the `.olcao` file using your favorite editor (e.g. `gedit .olcao` or `vim .olcao`). Change the values of the `BRANCH` variables to point to the location of your olcao file and the scratch file respectively (i.e. `BRANCH="olcao"` and `OLCAO_TEMP="$HOME/scratch/$BRANCH"`). Save, and source the file `source .olcao`. Check that you've done this correctly by checking the result of `echo $OLCAO_DIR`. This should return your branch's location. Note that it may be convenient to source this file automatically by adding it to your .bashrc (e.g. `source <path/to/.olcao>`.
-* Export the desired Fortran compiler flags. This usually depends on the compiler you are using. A good set of flags for the gfortran compiler is exported using `export FCFLAGS="-fimplicit-none -Wall -O3"`. Typically you want the `-O3` optimization, in addition to any other useful flags you may want. Review your compiler's documentation for more help.
-* Go to the **distib** folder in the olcao directory, and issue the command `../configure FC=h5fc --prefix=$OLCAO_DIR`.
-* After the configuration, make using `make FC=h5fc LDFLAGS=”-L/usr/lib –llapack –lblas”`. There are a few important things to note here. In this particular example, the lapack and blas libraries were located in the `/usr/lib` directory. You must find where they are installed and point to them based on your system. Furthermore, many clusters come with the `ifort` Fortran compiler, which typically comes with the Math Kernel Library (mkl). The mkl library comes with an optimized versions of lapack and blas, so you will want to use it if you have access to it.
-* Finally, `make install` and then `unpackOLCAODB`.
-* Finally finally, add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib:$HOME/include:/usr/lib` to your .bashrc file. Here, you are adding the location of the dynamic libraries (lapack and blas, or mkl) to the library path. So you have to change the `/usr/lib` part to the location of those libraries on your system.
+* Go to the top level of the OLCAO directory. You should see a CMakeLists.txt file here.
+* Edit the .olcao file here. Make sure that the BRANCH variable is pointing to the location of the .olcao file. Then, make sure that the OLCAO_TEMP variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a separate partition.
+* Save and source the .olcao file: "source .olcao". You may want to copy the .olcao file to $HOME and edit your .bashrc or .bash_profile file to source it every time you log in.
+* Check that you have done this correctly with `echo $OLCAO_DIR`. This should return the location of your branch.
+* Define the compiler that you will use. For the serial version (which is the only version available at the moment) you will probably want to do "FC=h5fc". Then check that the h5fc you will use is really the one you want with "which h5fc" and then "h5fc -showconfig". You will want to make sure that the h5fc you are using has deflate turned on.
+* Now, edit the CMakeLists.txt file. Near the bottom is a section where the Fortran compiler flags and linker flags are defined on the basis of the value of the compiler ID. Make sure that the variables defined here are appropriate. Essentially, you need to make sure that the programs are compiled with some kind of optimization and linked with some linear algebra (LAPACK and BLAS) type libraries. You can determine the ID of the compiler that you are using by running cmake once first (see below) and noting the value of CMAKE_Fortran_COMPILER_ID that is printed. If you need to add a new compiler ID or set of flags, just go right ahead. Note that the compiler process does not take FCFLAGS and LDFLAGS into account.
+* Now, compile. Go to the "build" directory off of $OLCAO_DIR and issue the command `cmake ..`. Read the output, especially the messages to make sure that the environment you think you have is the one you actually have.
+* After the cmake, you can say "make" and then "make install". You may want to do "make VERBOSE=1" to see the exact compiler commands that are being issued just to make sure that it is doing what you want and expect.
+* Finally, run `unpackOLCAODB`. If everything was installed correctly, then this should spend a bit of time (5-15 seconds or so) and then return with no errors.
+* Finally finally, if you had to install a custom HDF5, then add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib:$HOME/include:/usr/lib` to your .bashrc file. Here, you are adding the location of the dynamic libraries (HDF5, lapack, blas, etc.) to the default library search path. So you have to change the `/usr/lib` part to the location of those libraries on your system. If things are not working well because of library issues you should probably contact your system administrator to save yourself time.
 
 This should be all the things you need to install the olcao package. Happy computing!
 
 #### Updating OLCAO
 
-If you've used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple. Do the following steps:
+If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple. Do the following steps:
 
 * Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `origin github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add github.com/UMKC-CPG/olcao.git olcao`.
 * Pull the newest changes `git fetch origin`. This should show you all the changes (if any).
-* If there are changes and you wish to install them, go to the **distrib** directory, and `make FC=h5fc LDFLAGS=”-L/usr/lib –llapack –lblas”` where again the location of the libraries are changed to match your system and needs.
-* Follow this by `make install`.
+* If there are changes and you wish to install them, go to the "build" directory, and `make`.
+* Follow this by `make install`. You should not need to run cmake again, changes will be automatically detected.
 
 You are now up to date!
