@@ -30,8 +30,8 @@ After all the dependencies above have been installed, we can now install the OLC
 
 Once you have a local copy, you may install OLCAO as follows:
 
-* Go to the top level of the OLCAO directory. You should see a CMakeLists.txt file here.
-* Edit the .olcao file here. Make sure that the BRANCH variable is pointing to the location of the .olcao file. Then, make sure that the OLCAO_TEMP variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a separate partition.
+* Go to the top level of the OLCAO directory. You should see a CMakeLists.txt file here and the src directory. There is also a hidden .olcao file.
+* Edit the .olcao file here. Make sure that the BRANCH variable is pointing to the location of the .olcao file. Then, make sure that the OLCAO_TEMP variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition.
 * Save and source the .olcao file: "source .olcao". You may want to copy the .olcao file to $HOME and edit your .bashrc or .bash_profile file to source it every time you log in.
 * Check that you have done this correctly with `echo $OLCAO_DIR`. This should return the location of your branch.
 * Define the compiler that you will use. For the serial version (which is the only version available at the moment) you will probably want to do "FC=h5fc". Then check that the h5fc you will use is really the one you want with "which h5fc" and then "h5fc -showconfig". You will want to make sure that the h5fc you are using has deflate turned on.
