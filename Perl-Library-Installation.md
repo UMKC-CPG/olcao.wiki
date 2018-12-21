@@ -18,11 +18,13 @@ Due to the access to the latest versions of perl and having `sudo` rights, insta
 
 First, you have to check that you have Perl version 5.8.8 or later. Type `perl -version` to see which version you have. If you have an older version of Perl, then you can install a local copy in many way. My recommendation is using [Perlbrew](http://perlbrew.pl). make sure to follow all their instructions, and test it by rerunning the command above after you've finished.
 
+If you have the option, it is strongly suggested that you put in a software request ticket to your system administrator asking them to install the perl libraries for you (and everyone else on the system). The libraries that are needed include: Math::MatrixReal and Inline::C.
+
 Now you are ready to install the perl libraries needed. Follow these steps:
 
-* Download the [Inline](http://search.cpan.org/~sisyphus/Inline/Inline.pod) and [MatrixReal](http://search.cpan.org/~leto/Math-MatrixReal-2.12/lib/Math/MatrixReal.pm) libraries by clicking on the **tar.gz** link on the right side of each page.
+* Download the [Inline](https://metacpan.org/pod/release/SISYPHUS/Inline-0.55_02/Inline.pod) [tar.gz file](https://cpan.metacpan.org/authors/id/S/SI/SISYPHUS/Inline-0.55_02.tar.gz) and [MatrixReal](https://metacpan.org/pod/release/LETO/Math-MatrixReal-2.12/lib/Math/MatrixReal.pm) [tar.gz file](https://cpan.metacpan.org/authors/id/L/LE/LETO/Math-MatrixReal-2.12.tar.gz) libraries. Either click the **tar.gz** links in the previous sentence to download directly or click on the **tar.gz** link on the right side of each page. You can look for newer versions of these modules and they should also work.
 * Transfer the tar balls to the cluster, and untar them using `tar -zxvf fileName` where fileName is the name of the file you're trying to untar.
-* For each directory created after the untaring process do the following: go to that directory and create the make file `perl Makefile.PL PREFIX=$HOME`. This will install the files in your home directory. Then `make` and `make install`. 
+* For each directory created after the untaring process do the following: go to that directory and create a make file using the following command: `perl Makefile.PL PREFIX=$HOME`. The PREFIX=$HOME will make sure that the module is installed in your home directory. Then issue the commands `make` followed by `make install` to actually do the work.
 * We now need to add the newly installed libraries on the perl's library path. Go to the .bashrc (or .profile) file in your home directory and add `export PERL5LIB=$HOME/lib/perl5/:$PERL5LIB` to that file. 
 * `source .bashrc (or .profile)` and `perl -e "use Math::MatrixReal"` to test the installation.
 
