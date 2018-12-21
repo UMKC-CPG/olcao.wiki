@@ -22,7 +22,7 @@ For a quick guide to installing Perl libraries, visit [this page](https://github
 * HDF5 (including Fortran interface and deflate filter)
 * zlib library
 
-If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide).
+If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide). Note that if you get an error of the type "file system does not support file locking", then you can set the following environment variable to (hopefully) fix the issue: `export HDF5_USE_FILE_LOCKING=FALSE`.
 
 #### Installing OLCAO
 
