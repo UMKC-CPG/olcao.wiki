@@ -16,9 +16,9 @@ Due to the access to the latest versions of perl and having `sudo` rights, insta
 
 ##### B) Installation on a cluster or other HPC resources
 
-First, you have to check that you have Perl version 5.8.8 or later. Type `perl -version` to see which version you have. If you have an older version of Perl, then you can install a local copy in many way. My recommendation is using [Perlbrew](http://perlbrew.pl). make sure to follow all their instructions, and test it by rerunning the command above after you've finished.
+If you have the option, it is strongly suggested that you put in a software request ticket to your system administrator asking them to install the perl libraries for you (and everyone else on the system). The libraries that are needed include: Math::MatrixReal and Inline::C. On the UM Lewis computer, you can just use the command `module load perl/perl5lib` to load all the necessary perl modules. You should put that command into your ~/.bash_profile file so that the perl modules are loaded every time you log in.
 
-If you have the option, it is strongly suggested that you put in a software request ticket to your system administrator asking them to install the perl libraries for you (and everyone else on the system). The libraries that are needed include: Math::MatrixReal and Inline::C.
+First, you have to check that you have Perl version 5.8.8 or later. Type `perl -version` to see which version you have. If you have an older version of Perl, then you can install a local copy in many way. My recommendation is using [Perlbrew](http://perlbrew.pl). make sure to follow all their instructions, and test it by rerunning the command above after you've finished.
 
 Now you are ready to install the perl libraries needed. Follow these steps:
 
