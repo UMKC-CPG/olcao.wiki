@@ -14,7 +14,7 @@ The full requirements of the OLCAO package are as follow:
 * Inline::C
 * Math::MatrixReal
 
-For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline". This will store the compiled Inline C code. If you don't create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a lot of .Inline directories, one for each job you run and they would all contain exactly the same thing.
+For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This will store the compiled Inline C code. If you don't create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a lot of .Inline directories, one for each job you run and they would all contain exactly the same thing.
 
 ###### Other requirements:
 
