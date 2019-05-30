@@ -28,7 +28,11 @@ If your environment does not provide HDF5 with Fortran then you may install it f
 
 #### Installing OLCAO
 
+###### Cloning from github
+
 After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>`. Alternatively, you could rename the default `olcao` directory to whatever is your preference. For example, you may prefer to put OLCAO into some sub-directory such as $HOME/programs/olcao/.
+
+###### OLCAO Environment
 
 Prior to continuing with the actual install of OLCAO you may find it helpful to set up an "OLCAO friendly" environment first. To do this:
 * Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
@@ -51,6 +55,8 @@ Prior to continuing with the actual install of OLCAO you may find it helpful to 
     * You should probably also check that the `h5fc` you will use is really the one you want with `which h5fc` and then `h5fc -showconfig`. It should say "Fortran: yes" and then show the Fortran Compiler below that. You will need to make sure that you compile OLCAO with the same Fortran compiler that HDF5 was compiled with because, for example, the Intel Fortran compiler and Gnu Fortran compiler produce incompatible module files. You will also want to make sure that the h5fc you are using has deflate turned on as an external filter. It should say "I/O Filters (external): deflate(zlib)".
 * As a final act, you are recommended to log out and then log back in to you machine to verify that the `.olcao` file and `.bash_profile` files were properly parsed and that you did not introduce any syntax or other errors.
     * Do things like `echo $FC`, `echo $OLCAO_DIR`, and `echo $OLCAO_TEMP` to make sure that they are correct.
+
+###### Compiling OLCAO
 
 Now that you have a local copy of OLCAO and you have set up an OLCAO friendly environment, you may install OLCAO as follows:
 
