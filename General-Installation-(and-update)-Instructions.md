@@ -6,7 +6,8 @@ The full requirements of the OLCAO package are as follow:
  
 * A C compiler
 * A Fortran compiler capable of compiling Fortran 90/95.
-* The cmake (version >= 3) and GNU make programs.
+* The cmake (version >= 3.1.0) and GNU make programs.
+    * The cmake executable may just be `cmake` but it might be `cmake3` depending on your machine.
 
 ###### Perl and Perl libraries:
 
@@ -30,10 +31,11 @@ If your environment does not provide HDF5 with Fortran then you may install it f
 After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>`. Alternatively, you could rename the default `olcao` directory to whatever is your preference. For example, you may prefer to put OLCAO into some sub-directory such as $HOME/programs/olcao/.
 
 Prior to continuing with the actual install of OLCAO you may find it helpful to set up an "OLCAO friendly" environment first. To do this:
-* Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` and `build` directories.
+* Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
 * Edit the file with your favorite text editor such as vi, vim, gvim, etc.
     * You will find that the first definition is for the $OLCAO_BRANCH environment variable. Set this variable to be equal to your current working directory (i.e., the place you clone the OLCAO repository into).
-    * Take a moment to look over the other environment variables to see if there are any you with so change. For example, if the machine you are working on uses pbs instead of slurm to submit jobs, you may want to change the OLCAO_QUEUE definition to 1 instead of 3. Similarly, if you use the VASP program, you may want to redefine the location of the VASP potential files so that OLCAO file conversion scripts will interface correctly with VASP.
+    * Then, make sure that the `$OLCAO_TEMP` variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition. This is where largish multi-gigabyte files will be stored.
+    * Take a moment to look over the other environment variables to see if there are any you with so change. For example, if the machine you are working on uses pbs instead of slurm to submit jobs, you may want to change the `$OLCAO_QUEUE` definition to 1 instead of 3. Similarly, if you use the VASP program, you may want to redefine the location of the VASP potential files so that OLCAO file conversion scripts will interface correctly with VASP.
 * Once you are done editing the `.olcao` file you should copy it to your $HOME with `cp .olcao $HOME`.
 * Finally, you will need to edit your `$HOME/.bash_profile` file or `$HOME/.bashrc` file (or other shell initialization script as per your preference).
     * Add the line `source .olcao` near the beginning.
@@ -46,23 +48,20 @@ Prior to continuing with the actual install of OLCAO you may find it helpful to 
 `alias interactive='srun -p Interactive --mem=10G --pty /bin/bash'`  
 
     * If you already installed HDF5, you can also add `export FC=h5fc` to your `.bash_profile` file.
+    * You should probably also check that the `h5fc` you will use is really the one you want with `which h5fc` and then `h5fc -showconfig`. It should say "Fortran: yes" and then show the Fortran Compiler below that. You will need to make sure that you compile OLCAO with the same Fortran compiler that HDF5 was compiled with because, for example, the Intel Fortran compiler and Gnu Fortran compiler produce incompatible module files. You will also want to make sure that the h5fc you are using has deflate turned on as an external filter. It should say "I/O Filters (external): deflate(zlib)".
 * As a final act, you are recommended to log out and then log back in to you machine to verify that the `.olcao` file and `.bash_profile` files were properly parsed and that you did not introduce any syntax or other errors.
     * Do things like `echo $FC`, `echo $OLCAO_DIR`, and `echo $OLCAO_TEMP` to make sure that they are correct.
 
 Now that you have a local copy of OLCAO and you have set up an OLCAO friendly environment, you may install OLCAO as follows:
 
 * Go to the top level of the OLCAO directory, that is `cd $OLCAO_DIR`.
-* Edit the .olcao file. Make sure that the BRANCH variable is pointing to the location of the .olcao file. Then, make sure that the OLCAO_TEMP variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition.
-* Save and source the .olcao file: "source .olcao". You may want to copy the .olcao file to $HOME and edit your .bashrc or .bash_profile file to source it every time you log in.
-* Check that you have done this correctly with `echo $OLCAO_DIR`. This should return the location of your branch.
-* Define the compiler that you will use. For the serial version (which is the only version available at the moment) you will probably want to do "export FC=h5fc". (You are recommended to put this line into your .bash_profile or .bashrc file as well.) Then check that the h5fc you will use is really the one you want with "which h5fc" and then "h5fc -showconfig". You will want to make sure that the h5fc you are using has deflate turned on as an external filter.
-* Now, you may need to edit the CMakeLists.txt file. Near the bottom of the file is a section where the Fortran compiler flags and linker flags are defined on the basis of the value of the compiler ID. Make sure that the variables defined here are appropriate. Essentially, you need to make sure that the programs are compiled with some kind of optimization and linked with some linear algebra (LAPACK and BLAS) type libraries. You can determine the ID of the compiler that you are using by running cmake once first (see below) and noting the value of CMAKE_Fortran_COMPILER_ID that is printed. If you need to add a new compiler ID or set of flags, go right ahead. You can use the script lines that are already there as a template. Note that the compilation process does not take FCFLAGS and LDFLAGS into account so do not rely on using them to pass compiler or linker options.
-* Now, compile. First, make a directory called "build" in $OLCAO_DIR with "mkdir build". Go into the "build" directory and issue the command `cmake ..`. (Note that version 3.1.0 or higher of cmake is required to compile OLCAO. As a result, you might need to use something like `cmake3 ..` if your administrator installed multiple versions. Carefully read the output of the cmake command, especially the messages to make sure that the environment you think you have is the one you actually have.
-* After the cmake, you can say "make" and then "make install". You may want to do "make VERBOSE=1" to see the exact compiler commands that are being issued just to make sure that it is doing what you want and expect.
+* You may need to edit the CMakeLists.txt file. Near the bottom of the file is a section where the Fortran compiler flags and linker flags are defined on the basis of the value of the compiler ID. Make sure that the variables defined here are appropriate. Essentially, you need to make sure that the programs are compiled with some kind of optimization and linked with some linear algebra (LAPACK and BLAS) type libraries. You can determine the ID of the compiler that you are using by running cmake once first (see below) and noting the value of `CMAKE_Fortran_COMPILER_ID` that is printed. If you need to add a new compiler ID or set of flags, go right ahead. You can use the script lines that are already there as a template. Note that the compilation process does not take FCFLAGS and LDFLAGS into account so do not rely on using them to pass compiler or linker options.
+* Now, compile. First, make a directory called "build" in $OLCAO_DIR with `mkdir build`. Go into the "build" directory and make debug and release directories with `mkdir debug release`. If you added the aliases you can now say `cdrelease` and then `cmakerelease`. If not, then `cd release` and then `cmake ../.. -DCMAKE_BUILD_TYPE=RELEASE`. (Note that version 3.1.0 or higher of cmake is required to compile OLCAO. As a result, you might need to use something like `cmake3` if your administrator installed multiple versions. Carefully read the output of the cmake command, especially the messages to make sure that the environment you think you have is the one you actually have.
+* After the cmake command, you can say `make` and then `make install`. You may want to do `make VERBOSE=1` to see the exact compiler commands that are being issued just to make sure that it is doing what you want and expect.
 * Finally, run `unpackOLCAODB`. If everything was installed correctly, then this should spend a bit of time (5-15 seconds or so) and then return with no errors or other output.
 * Finally finally, if you had to install a custom version of HDF5 (instead of using one provided by the system), then add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib:$HOME/include:/usr/lib:usr/lib64` to your .bashrc or .bash_profile file. Here, you are adding the location of the dynamic libraries (HDF5, lapack, blas, etc.) to the default library search path. If your system administrators did something odd, then you might have to change the `/usr/lib` part to something else so that it points to the location of those libraries on your system. If things are not working well because of library issues at this point you should probably contact your system administrator to save yourself time. Consider providing your administrator with the output of "make VERBOSE=1" and your CMakeLists.txt file and your environment "env" and the directory where you are doing this work when you ask for help.
 
-This should be all the things you need to install the olcao package. Happy computing!
+This should be all the things you need to install the OLCAO package. Happy computing!
 
 #### Updating OLCAO
 
@@ -70,7 +69,7 @@ If you have used git to clone the olcao files directly from this repository, the
 
 * Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `origin github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add github.com/UMKC-CPG/olcao.git olcao`.
 * Pull the newest changes `git fetch origin`. This should show you all the changes (if any).
-* If there are changes and you wish to install them, go to the "build" directory, and `make`.
+* If there are changes and you wish to install them, go to the "build/release" directory, and `make`.
 * Follow this by `make install`. You should not need to run cmake again, changes will be automatically detected.
 
 You are now up to date!
