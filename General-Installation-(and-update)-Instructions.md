@@ -1,4 +1,4 @@
-_#### Requirements_
+#### Requirements
 
 The full requirements of the OLCAO package are as follow:
 
