@@ -1,5 +1,7 @@
-# Programs
+### Programs
 
-# Directories
+The OLCAO Program Suite is composed of a collection of Fortran programs and (mostly) Perl scripts.
 
-# Files
+### Directories
+
+### Files
