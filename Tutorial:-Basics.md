@@ -50,8 +50,12 @@ Although the `gaussFit` program is listed later in the tree, it logically falls 
 
 The `contract` program falls into the same category as the `atomSCF` and `gaussFit` program with the difference being that it is called by the `makeinput` script itself. I.e., the basis set is generated from the fitted potential function for each element in a particular calculation whenever `makeinput` is called for the first time in a project directory. The contraction process is very fast.
 
-The `makekpoints` program also does what its name indicates. It is normally only called by the `makeinput` script.
+The `makekpoints` program also does what its name indicates. I.e., it is responsible for generating a k-point mesh of integration sampling points. It is normally only called by the `makeinput` script.
 
-The `olcao` directory contains all of the "real" OLCAO source code files. The program is written in Fortran 90 and so all the file extensions are either `.f90` or `.F90`. The `.F90` source files require a pass by the preprocessor.
+The `olcao` directory contains all of the "actual" OLCAO source code files. The program is written in Fortran 90 and so all the file extensions are either `.f90` or `.F90`. The `.F90` source files require a pass by the preprocessor because they are written to accommodate both real and complex valued calculations. This also explains the `real` and `complex` sub-directories that simply contain files that direct the compilation of the OLCAO suite for the designated purpose. The other sub-directory, `auxiliary`, contains a few other Fortran 90 programs that are used for certain post-processing tasks (`OLCAOkkc.f90` and `OLCAOrhoV.f90`) and for computing numerical integrals that can test the validity of the analytic integral equations used inside the OLCAO suite.
+
+The `polycryst` directory contains a refurbished and extended version of a program called [fillatoms](http://code.google.com/p/fillatoms/) by Sirirat Traiviratana. This program is written in C and the GPL V3 license was kept intact for this portion of the repository. Inside the `polycryst` directory is a tarred gzipped file for a program called `qhull` that is used by `polycryst`. Neither program is integrated with the OLCAO suite in any way other than simply being included in the repository. Neither program is compiled as part of the `cmake` process. Use according to your own interest.
+
+The last directory is `scripts`. In it are all of the Perl scripts (and a few Python ones) that are used to prepare the input, execute the programs, and process the output from the OLCAO program. Other tutorials will provide instruction on how to use the most common scripts. For further edification about these scripts please refer directly to the source code and its internal comments (documentation).
 
 ### Files
