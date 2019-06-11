@@ -9,30 +9,30 @@ The OLCAO Program Suite anticipates a particular directory structure for its ope
 `$OLCAO_DIR`  
 `├── bin`  
 `│   └── perl5`  
-`├── build  `
-`│   ├── debug`
-`│   └── release`
-├── share
-│   ├── atomicBDB
-│   ├── atomicPDB
-│   ├── spaceDB
-│   └── sybdDB
-├── src
-│   ├── applySpaceGroup
-│   ├── atomSCF
-│   ├── contract
-│   ├── data
-│   ├── gaussFit
-│   ├── makeKPoints
-│   ├── olcao
-│   │   ├── auxiliary
-│   │   ├── complex
-│   │   └── real
-│   ├── polycryst
-│   └── scripts
-└── tutorial
-    └── test
-        └── compare
+`├── build`  
+`│   ├── debug`  
+`│   └── release`  
+`├── share`  
+`│   ├── atomicBDB`  
+`│   ├── atomicPDB`  
+`│   ├── spaceDB`  
+`│   └── sybdDB`  
+`├── src`  
+`│   ├── applySpaceGroup`  
+`│   ├── atomSCF`  
+`│   ├── contract`  
+`│   ├── data`  
+`│   ├── gaussFit`  
+`│   ├── makeKPoints`  
+`│   ├── olcao`  
+`│   │   ├── auxiliary`  
+`│   │   ├── complex`  
+`│   │   └── real`  
+`│   ├── polycryst`  
+`│   └── scripts`  
+`└── tutorial`  
+`    └── test`  
+`        └── compare`  
 
 The `bin` directory contains all of the installed scripts and compiled executables. The `bin/perl5` directory contains the small number of Perl modules used by the Perl scripts in `bin`. In the original design of the OLCAO directory structure one might consider making multiple different "top-level" directories and having a complete code-base in each one so that different versions of OLCAO could be maintained and run simultaneously (e.g., a few development versions and one production version). Often now, one just maintains a single top-level directory and uses git to switch between different branches. The main challenge then is that a recompile is needed after swapping between code branches and it is not possible to have multiple jobs running simultaneously from different branches. Perhaps in the future this will be modified so that independent bin directories can also be maintained.
 
