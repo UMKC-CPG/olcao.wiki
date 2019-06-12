@@ -4,7 +4,15 @@ The OLCAO Program Suite comprises three parts (input generation, program executi
 
 ### Directories
 
-The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage). As described in the [installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions), the `$OLCAO_DIR` environment variable points to the top level directory of the downloaded git repository and directory in which the suite has been installed. Some of the directory levels below `$OLCAO_DIR` are illustrated here using the linux command `tree -dL 3` and then pruning away a few of the less informative parts:
+The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage).
+
+#### User Space
+
+When a user wants to run an OLCAO calculation then s/he will create a directory to run the job in that is empty of files except for the `olcao.skl` file. When any script is run from that working directory it is understood within the scripts to be the project home directory (`$proj_home`). 
+
+#### Repository and Installed Space
+
+As described in the [installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions), the `$OLCAO_DIR` environment variable points to the top level directory of the downloaded git repository and directory in which the suite has been installed. Some of the directory levels below `$OLCAO_DIR` are illustrated here using the linux command `tree -dL 3` and then pruning away a few of the less informative parts:
 
     $OLCAO_DIR
     ├── bin
@@ -34,7 +42,7 @@ The OLCAO Program Suite anticipates a particular directory structure for its ope
         └── test
             └── compare
 
-The `bin` directory contains all of the installed scripts and compiled executables. The `bin/perl5` directory contains the small number of Perl modules used by the Perl scripts in `bin`. In the original design of the OLCAO directory structure one might consider making multiple different "top-level" directories and having a complete code-base in each one so that different versions of OLCAO could be maintained and run simultaneously (e.g., a few development versions and one production version). Often now, one just maintains a single top-level directory and uses git to switch between different branches. The main challenge then is that a recompile is needed after swapping between code branches and it is not possible to have multiple jobs running simultaneously from different branches. Perhaps in the future this will be modified so that independent bin directories can also be easily maintained.
+The `bin` directory contains all of the installed scripts and compiled executables. This directory may be accessed directly via the `$OLCAO_BIN` environment variable. The `bin/perl5` directory contains the small number of Perl modules used by the Perl scripts in `bin`. In the original design of the OLCAO directory structure one might consider making multiple different "top-level" directories and having a complete code-base in each one so that different versions of OLCAO could be maintained and run simultaneously (e.g., a few development versions and one production version). Often now, one just maintains a single top-level directory and uses git to switch between different branches. The main challenge then is that a recompile is needed after swapping between code branches and it is not possible to have multiple jobs running simultaneously from different branches. Perhaps in the future this will be modified so that independent bin directories can also be easily maintained.
 
 The `build\release` and `build\debug` are used for compiling production/release versions of OLCAO and obviously the other is for compiling with debugging turned on.
 
@@ -59,3 +67,4 @@ The `polycryst` directory contains a refurbished and extended version of a progr
 The last directory is `scripts`. In it are all of the Perl scripts (and a few Python ones) that are used to prepare the input, execute the programs, and process the output from the OLCAO program. Other tutorials will provide instruction on how to use the most common scripts. For further edification about these scripts please refer directly to the source code and its internal comments (documentation).
 
 ### Files
+
