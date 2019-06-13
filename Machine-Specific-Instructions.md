@@ -1,10 +1,8 @@
-### Lewis (University of Missouri - Columbia)
+## Lewis (University of Missouri - Columbia)
 
-Installing OLCAO on Lewis requires:
-1. Compile your own version of HDF5 (for the moment, hopefully this will be rectified soon).
-2. A .bash_profile file that contains the following:
+Installing OLCAO on Lewis requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Once you have done that your will need to edit your .bash_profile file so that it contains the following:
 
-    Source program environment setup scripts.
+    # Source program environment setup scripts.
     source ~/.olcao 
     export PATH=$HOME/bin:$PATH
     export CC=icc
