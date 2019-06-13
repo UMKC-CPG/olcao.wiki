@@ -31,7 +31,7 @@ Installing OLCAO on Lewis requires that you compile your own version of HDF5 (fo
 
 An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
 
-Now, after you log out and log back in (or run your `loadolcao` script), you can type the following to set up, compile, and install OLCAO:
+Now, after you log out and log back in (or run your `loadolcao` script), you can type the following to set up, compile, and install OLCAO.
     cdrelease
     cmakerelease
     make
