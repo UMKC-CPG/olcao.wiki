@@ -1,6 +1,6 @@
 ## Lewis (University of Missouri - Columbia)
 
-Installing OLCAO on Lewis requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Once you have done that your will need to edit your `.bash_profile` file so that it contains the following:
+Installing OLCAO on Lewis requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Then you will need to edit your `.bash_profile` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
 
     # Source program environment setup scripts.
     source ~/.olcao 
@@ -23,22 +23,25 @@ Installing OLCAO on Lewis requires that you compile your own version of HDF5 (fo
     module purge
     module load gcc
     module load intel
-    module load fftw/fftw-3.3.5-intel
-    module load mpich/mpich-3.2-intel
     module load python/python-2.7.14-intel-16.0.2-tk
     module load gnuplot/gnuplot-5.2.2-python-2.7.14-tk-intel-16.0.2-x11
     module load perl/perl-5.26.2-intel-16.0.2
     module load perl/perl5lib-intel-16.0.2
     module load cmake/cmake-3.6.1-intel
 
-Now, after you log out and log back in, you can type the following and you should be good to go:
+An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
+
+Now, after you log out and log back in (or run your `loadolcao` script), you can type the following to set up, compile, and install OLCAO:
     cdrelease
     cmakerelease
     make
     make install
     unpackOLCAODB
-    
+
+You should now be good to go on Lewis.
+
 ### Joey (University of Missouri - Kansas City)
-    
+
+
     
 ### Ubuntu Linux
