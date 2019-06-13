@@ -8,7 +8,7 @@ Installing OLCAO on Lewis requires that you compile your own version of HDF5 (fo
     export CC=icc
     export CXX=icpc
     export FC=h5fc
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/prulis/lib
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/lib
     export PS1="[\[\e[01;36m\]\u@lewis\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
     
     # Make a bunch of aliases.
@@ -42,7 +42,42 @@ Now, after you log out and log back in (or run your `loadolcao` script), you can
 You should now be good to go on Lewis.
 
 ### Joey (University of Missouri - Kansas City)
+You will need to edit your `.bashrc` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
 
+# Source program environment setup scripts.
+    source ~/.olcao 
+    export PATH=$HOME/bin:$PATH
+    export CC=gcc
+    export CXX=g++
+    export FC=h5fc
+    export PS1="[\[\e[01;36m\]\u@lewis\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
+    
+    # Make a bunch of aliases.
+    alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'
+    alias cmakerelease='cmake ../.. -DCMAKE_BUILD_TYPE=RELEASE'
+    alias cdrelease='cd $OLCAO_DIR/build/release/'
+    alias cddebug='cd $OLCAO_DIR/build/debug/'
+    alias cdsrc='cd $OLCAO_DIR/src/olcao/'
+    
+    # Load necessary modules.
+    module purge
+    module load cmake
+    module load gnu7
+    module load openblas/0.2.20
+    module load gnu7/hdf5/1.10.2
 
+An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
+
+Now, after you log out and log back in (or run your `loadolcao` script), you can type the following to set up, compile, and install OLCAO:
+
+    cdrelease
+    cmakerelease
+    make
+    make install
+    unpackOLCAODB
+
+You should now be good to go on Joey.
     
 ### Ubuntu Linux
+
+Coming soon, but most likely it will be very similar to Joey.
