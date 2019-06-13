@@ -1,11 +1,11 @@
 ## Welcome
-   *[Introduction](https://github.com/UMKC-CPG/olcao/wiki)  
+   * [Introduction](https://github.com/UMKC-CPG/olcao/wiki)  
 
 ## Installation:
-   *[General](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions)  
-   *[HDF5](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)  
-   *[Perl Libraries](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation)  
-   *[Machine Specific](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions)  
+   * [General](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions)  
+   * [HDF5](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)  
+   * [Perl Libraries](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation)  
+   * [Machine Specific](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions)  
 
 ## Tutorial:
-   *[Basics](https://github.com/UMKC-CPG/olcao/wiki/Tutorial:-Basics)  
+   * [Basics](https://github.com/UMKC-CPG/olcao/wiki/Tutorial:-Basics)  
