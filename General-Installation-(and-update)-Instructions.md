@@ -36,16 +36,18 @@ After all the dependencies above have been installed, we can now install the OLC
 
 Prior to continuing with the actual install of OLCAO you may find it helpful to set up an "OLCAO friendly" environment first. To do this:
 * Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
-* Edit the file with your favorite text editor such as vi, vim, gvim, etc.
-    * You will find that the first definition is for the $OLCAO_BRANCH environment variable. Set this variable to be equal to your current working directory (i.e., the place you clone the OLCAO repository into).
-    * Then, make sure that the `$OLCAO_TEMP` variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition. This is where largish multi-gigabyte files will be stored.
-    * Take a moment to look over the other environment variables to see if there are any you with so change. For example, if the machine you are working on uses pbs instead of slurm to submit jobs, you may want to change the `$OLCAO_QUEUE` definition to 1 instead of 3. Similarly, if you use the VASP program, you may want to redefine the location of the VASP potential files so that OLCAO file conversion scripts will interface correctly with VASP.
+* Edit the `.olcao` file with your favorite text editor such as vi, vim, gvim, etc. :) and then check the following environment variable definitions:
+    * The first definition is for the $OLCAO_BRANCH environment variable. Set this variable to be equal to your current working directory (i.e., the place that you cloned the OLCAO repository into).
+    * Make sure that the `$OLCAO_TEMP` variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition. This is where largish multi-gigabyte files will be stored.
+    * The `$OLCAO_EXE` variable defines how executables should be submitted on your system. For example, you may need to use `srun` or `mpirun` or you can just leave it blank if there are no special run commands needed.
+    * Similarly, you will probably need to confirm the value of `$OLCAO_QUEUE` so that when you run `makeinput` later it will produce the correct style of default submission script.
+    * Take a moment to look over the other environment variables to see if there are any you with so change. For example, if you use the VASP program you may want to redefine the location of the VASP potential files so that OLCAO file conversion scripts will interface correctly with VASP.
 * Once you are done editing the `.olcao` file you should copy it to your $HOME with `cp .olcao $HOME`.
 * Finally, you will need to edit your `$HOME/.bash_profile` file or `$HOME/.bashrc` file (or other shell initialization script as per your preference).
     * Add the line `source .olcao` near the beginning.
     * Then, after that you may consider adding the following aliases:  
-`alias cmakedebug='cmake3 ../.. -DCMAKE_BUILD_TYPE=DEBUG'`  
-`alias cmakerelease='cmake3 ../.. -DCMAKE_BUILD_TYPE=RELEASE'`  
+`alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'`  
+`alias cmakerelease='cmake ../.. -DCMAKE_BUILD_TYPE=RELEASE'`  
 `alias cdrelease='cd $OLCAO_DIR/build/release/'`  
 `alias cddebug='cd $OLCAO_DIR/build/debug/'`  
 `alias cdsrc='cd $OLCAO_DIR/src/olcao/'`  
