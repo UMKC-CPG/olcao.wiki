@@ -8,4 +8,4 @@
    * [Machine Specific](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions)  
 
 ## Tutorial:
-   * [Directory Structure](https://github.com/UMKC-CPG/olcao/wiki/Tutorial:-Basics)  
+   * [Directory Structure](https://github.com/UMKC-CPG/olcao/wiki/Tutorial:-Directory-Structure)  
