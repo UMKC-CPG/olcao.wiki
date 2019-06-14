@@ -8,7 +8,15 @@ The OLCAO Program Suite anticipates a particular directory structure for its ope
 
 #### User Space
 
-When a user wants to run an OLCAO calculation then s/he will create a directory to run the job in that is empty of files except for the `olcao.skl` file. When any script is run from that working directory it is understood within the scripts to be the project home directory (`$proj_home`). 
+When a user wants to run an OLCAO calculation then s/he will create a directory to run the job in that is empty of files except for the `olcao.skl` file. This directory is referred to as the "project home directory" or `$proj_home` inside most Perl scripts.
+
+Given a skeleton file (`olcao.skl`), the full set of OLCAO input files is generated using the `makeinput` command. After this command is executed two new directories will be created within the project home: `inputs` and `.inputTemp`. A number of additional files will also be created in the project home. 
+
+The `.inputTemp` directory is hidden and it is used as a working space to generate the full set of input files. Therefore, it contains files that may be considered intermediate or temporary for the input generation process. Examples include space group information, k-point files, input and output for the basis contraction process, and the coefficients of the initial potential guess. An important point about the program operation is that these intermediate files are only generated once. On subsequent calls to `makeinput` the files are **not** overwritten. As a consequence, this provides the user with the opportunity to "hand tune" these files for some particular purpose.
+
+The `inputs` directory holds the full set of input files plus a couple of additional files that are sometimes useful. Specifically, the input files that it holds are (1) k-point files for the SCF process (`kp-scf.dat`) and the post-SCF process (`kp-pscf.dat`); (2) the full OLCAO input file called `olcao.dat`; (3) the lattice parameters and atomic coordinates in atomic units in `structure.dat`; and (4) the initial potential guess in `scfV.dat`. The additional files it holds are (1) a mapping between atom numbers in the skeleton file and the structure file `datSkl.map` (because the atoms must be sorted by element for OLCAO); and (2) a **new** OLCAO skeleton file called `olcao.mi` which has all atomic coordinates explicitly listed such that it has space group 1_a.
+
+When the `olcao` script is actually run, a new soft-link is created (called `intermediate`) that points to the location that intermediate data will be stored for this specific calculation. It is important to understand exactly where in the file system the intermediate data is located. If you imagine that the current project directory is located, for example, here: `$HOME/jobs/boron/alpha-B12` and that you have defined `$OLCAO_TEMP` to be equal to `/scratch/$USER/olcaotemp` (where `/scratch` is the designated partition for intermediate data on your machine and `$USER` is your username) then the `intermediate` link `$HOME/jobs/boron/alpha-B12/intermediate` will point to `/scratch/$USER/olcaotemp/jobs/boron/alpha-B12`. That is, there is a directory structure built off of the `$OLCAO_TEMP` location that _mirrors_ the location of the project directory.
 
 #### Repository and Installed Space
 
