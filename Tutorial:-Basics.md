@@ -6,7 +6,7 @@ The OLCAO Program Suite comprises three parts (input generation, program executi
 
 The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage).
 
-#### User Space
+##### User Space
 
 When a user wants to run an OLCAO calculation then s/he will create a directory to run the job in that is empty of files except for the `olcao.skl` file. This directory is referred to as the "project home directory" or `$proj_home` inside most Perl scripts.
 
@@ -18,11 +18,24 @@ The `inputs` directory holds the full set of input files plus a couple of additi
 
 When the `olcao` script is actually run, a new soft-link is created (called `intermediate`) that points to the location that intermediate data will be stored for this specific calculation. It is important to understand exactly where in the file system the intermediate data is located. If you imagine that the current project directory is located, for example, here: `$HOME/jobs/boron/alpha-B12` and that you have defined `$OLCAO_TEMP` to be equal to `/scratch/$USER/olcaotemp` (where `/scratch` is the designated partition for intermediate data on your machine and `$USER` is your username) then the `intermediate` link `$HOME/jobs/boron/alpha-B12/intermediate` will point to `/scratch/$USER/olcaotemp/jobs/boron/alpha-B12`. That is, there is a directory structure built off of the `$OLCAO_TEMP` location that _mirrors_ the location of the project directory.
 
-#### Repository and Installed Space
+Visually:
+
+    $HOME/some/job/directory/
+    │
+    ├── inputs
+    │   └── (Input Files)
+    ├── .inputTemp
+    │   └── (Intermediate Input Generation Files)
+    └── intermediate -> $OLCAO_DIR/some/job/directory/
+        └── (Intermediate Execution Files)
+
+
+##### Repository and Installed Space
 
 As described in the [installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions), the `$OLCAO_DIR` environment variable points to the top level directory of the downloaded git repository and directory in which the suite has been installed. Some of the directory levels below `$OLCAO_DIR` are illustrated here using the linux command `tree -dL 3` and then pruning away a few of the less informative parts:
 
-    $OLCAO_DIR
+    $OLCAO_DIR/
+    │
     ├── bin
     │   └── perl5
     ├── build
