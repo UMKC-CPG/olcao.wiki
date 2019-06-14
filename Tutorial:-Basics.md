@@ -22,6 +22,7 @@ Visually:
 
     $HOME/some/job/directory/
     │
+    ├── (Project home files)
     ├── inputs
     │   └── (Input Files)
     ├── .inputTemp
