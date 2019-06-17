@@ -14,9 +14,11 @@ This program is responsible for driving the SCF cycle. In principle it is possib
 
 #### Intg (Post-SCF)
 
-This program will compute all of the same integrals (overlap, kinetic energy, nuclear-electron, and electron-electron) that are computed in setup. Interestingly, the most time-consuming integral (three-center electron-electron) can be performed with a much more efficient algorithm in this program _because the electronic potential is already known_. The electronic potential was either computed already from the SCF cycle or it is being provided through some other means as input to intg (perhaps from a reasonable guess). Further, because there is no need to perform an SCF cycle the data storage requirements are also substantially reduced. (All of the integral matrices except the overlap can be simply added on top of each other instead of needing to be stored separately as in main.) Combining these traits, it should be observed that a non-SCF OLCAO calculation can be performed 
+This program will compute all of the same integrals (overlap, kinetic energy, nuclear-electron, and electron-electron) that are computed in setup. Interestingly, the most time-consuming integral (three-center electron-electron) can be performed with a much more efficient algorithm in this program _because the electronic potential coefficients are already known_. The electronic potential coefficients were either computed already from the SCF cycle or they are being provided through some other means as input to intg (perhaps from a reasonable guess). Further, because there is no need to perform an SCF cycle the data storage requirements are also substantially reduced. (All of the integral matrices except the overlap can be added on top of each other instead of needing to be stored separately as in main.) Combining these traits, it should be observed that a non-SCF OLCAO calculation can be performed very quickly and that the results (while not of very high accuracy) are likely to be a reasonable representation of the electronic structure.
 
 #### Band (Post-SCF)
+
+
 
 #### PDOS (Post-SCF)
 
