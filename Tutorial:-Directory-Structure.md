@@ -1,4 +1,4 @@
-## Directories
+### Overview
 
 The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage).
 
