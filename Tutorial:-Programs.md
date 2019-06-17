@@ -12,7 +12,10 @@ Each of the primary Fortran programs is provided with a small set of input files
 
 This program is responsible for computing quantities that are used repeatedly in the Self-Consistent Field (SCF) cycle. The numerical mesh for computing the exchange-correlation energy and potential is produced in setup. Although OLCAO uses atomic orbitals as a basis function for expansion of the solid-state wave function, there is also a second, very important, auxiliary expression that is used to describe the potential function and the charge density. Setup will also compute integrals between the auxiliary functions (except for the influence of term coefficients that are obtained as part of the SCF cycle). Consequently, with each iteration the computation of certain interaction integrals through the auxiliary functions is extremely quick. Finally, setup will compute the two-center overlap, two-center kinetic energy, three-center nuclear-electron, and three-center electron-electron interaction integrals. (Note that the electron-electron integrals are three-center instead of the expected four-center because those integrals serve as the method by which the charge density is cast into the auxiliary functions and the electron-electron interaction in OLCAO is obtained from _that_ expression.)
 
-There is no stub specifically for the setup program. Any information in the SHARED_INPUT_DATA stub that is used for setup is also used by other programs.
+**SHARED_INPUT_DATA stub**: This is not a stub that is specifically for the setup program. Any information in the SHARED_INPUT_DATA stub is used for setup and is also used by some other Fortran programs. The shared stub information is as follows:
+
+    * **BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS**: 
+    * **NUM_STATES_TO_USE**: There are three numbers for the minimal, full, and extended basis sets.
 
 #### Main (SCF)
 
@@ -30,7 +33,7 @@ The band program produces the energy eigenvalues, the wave function state eigenv
 
 #### PDOS (Post-SCF)
 
-This program can be used to compute the total and partial density of states. 
+This program is used to compute the total and partial density of states. 
 
 #### Bond (Post-SCF)
 
