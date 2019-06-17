@@ -1,7 +1,3 @@
-### Programs
-
-The OLCAO Program Suite comprises three parts (input generation, program execution, and results analysis) that all use a command line interface. The input generation component is built around the concept of a minimalistic skeleton input file called `olcao.skl` and a Perl script called `makeinput`. Other support scripts such as `modStruct`, `vasp2skl`, `pdb2skl`, and `nanoTube.py` can be used to create `olcao.skl` files from other data formats or modify them in systematic ways. The program execution component is built around a Perl script called `olcao`, which will run a prescribed sequence of Fortran 90 executable programs according to the type of calculation requested. The results analysis component comprises many different Perl and Python scripts and programs for collecting, organizing, and displaying the computed data in a wide variety of ways.
-
 ### Directories
 
 The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage).
@@ -87,6 +83,3 @@ The `olcao` directory contains all of the "actual" OLCAO source code files. The 
 The `polycryst` directory contains a refurbished and extended version of a program called [fillatoms](http://code.google.com/p/fillatoms/) by Sirirat Traiviratana. This program is written in C and the GPL V3 license was kept intact for this portion of the repository. Inside the `polycryst` directory is a tarred gzipped file for a program called `qhull` that is used by `polycryst`. Neither program is integrated with the OLCAO suite in any way other than simply being included in the repository. Neither program is compiled as part of the `cmake` process. Use according to your own interest.
 
 The last directory is `scripts`. In it are all of the Perl scripts (and a few Python ones) that are used to prepare the input, execute the programs, and process the output from the OLCAO program. Other tutorials will provide instruction on how to use the most common scripts. For further edification about these scripts please refer directly to the source code and its internal comments (documentation).
-
-### Files
-
