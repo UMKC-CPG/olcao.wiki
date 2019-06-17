@@ -14,8 +14,8 @@ This program is responsible for computing quantities that are used repeatedly in
 
 **SHARED_INPUT_DATA stub**: This is not a stub that is specifically for the setup program. Any information in the SHARED_INPUT_DATA stub is used for setup and is also used by some other Fortran programs. The shared stub information is as follows:
 
-    * **BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS**: 
-    * **NUM_STATES_TO_USE**: There are three numbers for the minimal, full, and extended basis sets.
+* **BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS**: 
+* **NUM_STATES_TO_USE**: There are three numbers for the minimal, full, and extended basis sets.
 
 #### Main (SCF)
 
