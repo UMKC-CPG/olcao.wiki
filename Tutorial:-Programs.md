@@ -4,13 +4,15 @@ The OLCAO Program Suite comprises three parts (input generation, program executi
 
 Appendix C of the OLCAO book (Wai-Yim Ching, Paul Rulis, "_Electronic Structure Methods for Complex Materials: The Orthogonalized Linear Combination of Atomic Orbitals_", Oxford, UK: Oxford University Press; 2012. Available from: [http://dx.doi.org/10.1093/acprof:oso/9780199575800.001.0001](http://dx.doi.org/10.1093/acprof:oso/9780199575800.001.0001)) provides considerable guidance and information about the OLCAO program suite. You are strongly encouraged to reference this text while learning about the OLCAO method. However, it should be mentioned that because the book was published in 2012 there are now some discrepancies between the content in the book and the current state of the package. The current Wiki will serve as the authoritative source for information about the OLCAO method and it will endeavor to identify any and all such discrepancies.
 
-### Fortran Programs
+### Primary Fortran Programs
 
- 
+Each of the primary Fortran programs is provided with a small set of input files. The most important file is the `olcao.dat` input file which is described at some length in Appendix C of the OLCAO book. The `olcao.dat` file can be divided into a few key sections. The first section describes the atomic orbital basis set, the second section gives the definition of the nuclear and electronic potential, the third (very short) section gives the exchange correlation mesh parameters, and the fourth section provides a series of so-called "stubs". The first stub provides little bits of miscellaneous information that are relevant to multiple OLCAO Fortran programs. The remaining stubs each hold little bits of information that are relevant only to specific individual programs.
 
 #### Setup (SCF)
 
 This program is responsible for computing quantities that are used repeatedly in the Self-Consistent Field (SCF) cycle. The numerical mesh for computing the exchange-correlation energy and potential is produced in setup. Although OLCAO uses atomic orbitals as a basis function for expansion of the solid-state wave function, there is also a second, very important, auxiliary expression that is used to describe the potential function and the charge density. Setup will also compute integrals between the auxiliary functions (except for the influence of term coefficients that are obtained as part of the SCF cycle). Consequently, with each iteration the computation of certain interaction integrals through the auxiliary functions is extremely quick. Finally, setup will compute the two-center overlap, two-center kinetic energy, three-center nuclear-electron, and three-center electron-electron interaction integrals. (Note that the electron-electron integrals are three-center instead of the expected four-center because those integrals serve as the method by which the charge density is cast into the auxiliary functions and the electron-electron interaction in OLCAO is obtained from _that_ expression.)
+
+There is no stub specifically for the setup program. Any information in the SHARED_INPUT_DATA stub that is used for setup is also used by other programs.
 
 #### Main (SCF)
 
