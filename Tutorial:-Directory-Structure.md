@@ -1,8 +1,8 @@
-### Directories
+## Directories
 
 The OLCAO Program Suite anticipates a particular directory structure for its operation in terms of the git repository (source code and compressed data sets), the installed suite (binaries and uncompressed data sets), and the user space where programs are actually executed (user-selected project home directories and intermediate storage).
 
-##### User Space
+### User Space
 
 **Project Home**: When a user wants to run an OLCAO calculation then s/he will create a directory to run the job in that is empty of files except for the `olcao.skl` file. This directory is referred to as the "project home directory" or `$proj_home` inside most Perl scripts. Given a skeleton file (`olcao.skl`), the full set of OLCAO input files is generated using the `makeinput` command. After this command is executed two new directories will be created within the project home: `inputs` and `.inputTemp`. Once the input is created and an OLCAO calculation is actually run (via the `olcao` script) another soft-link directory called `intermediate` will be created. 
 
@@ -25,7 +25,7 @@ Visually:
         └── (Intermediate Execution Files)
 
 
-##### Repository and Installed Space
+### Repository and Installed Space
 
 As described in the [installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions), the `$OLCAO_DIR` environment variable points to the top level directory of the downloaded git repository and directory in which the suite has been installed. Some of the directory levels below `$OLCAO_DIR` are illustrated here using the linux command `tree -dL 3` and then pruning away a few of the less informative parts:
 
