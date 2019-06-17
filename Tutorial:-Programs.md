@@ -14,8 +14,11 @@ This program is responsible for computing quantities that are used repeatedly in
 
 **SHARED_INPUT_DATA stub**: This is not a stub that is specifically for the setup program. Any information in the SHARED_INPUT_DATA stub is used for setup and is also used by some other Fortran programs. The shared stub information is as follows:
 
-* **BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS**: 
-* **NUM_STATES_TO_USE**: There are three numbers for the minimal, full, and extended basis sets.
+* BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS: 
+* NUM_STATES_TO_USE: There are three numbers for the minimal, full, and extended basis sets. 
+* NUM_ELECTRONS: The number of electrons in the system.
+* THERMAL_SMEARING_SIGMA__SIGMA_CUTOFF: When populating electronic states this can be used to turn on thermal smearing. If the sigma (first number) is anything other than zero, then it is interpreted as a thermal smearing energy in electron volts. (Common values include ) When turned on, the range of the smearing function is controlled by the sigma cutoff. The default number (11.5) should provide ~99.999%. is used to tell the program to if thermal smearing is turned on performing 
+* FERMI_LEVEL_SEARCH_LIMIT:
 
 #### Main (SCF)
 
