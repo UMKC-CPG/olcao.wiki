@@ -12,6 +12,9 @@ Each of the primary Fortran programs is provided with a small set of input files
 
 This program is responsible for computing quantities that are used repeatedly in the Self-Consistent Field (SCF) cycle. The numerical mesh for computing the exchange-correlation energy and potential is produced in setup. Although OLCAO uses atomic orbitals as a basis function for expansion of the solid-state wave function, there is also a second, very important, auxiliary expression that is used to describe the potential function and the charge density. Setup will also compute integrals between the auxiliary functions (except for the influence of term coefficients that are obtained as part of the SCF cycle). Consequently, with each iteration the computation of certain interaction integrals through the auxiliary functions is extremely quick. Finally, setup will compute the two-center overlap, two-center kinetic energy, three-center nuclear-electron, and three-center electron-electron interaction integrals. (Note that the electron-electron integrals are three-center instead of the expected four-center because those integrals serve as the method by which the charge density is cast into the auxiliary functions and the electron-electron interaction in OLCAO is obtained from _that_ expression.)
 
+**Command line parameters for setup**:
+* Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+
 **SHARED_INPUT_DATA stub**: This is not a stub that is specifically for the setup program. Any information in the SHARED_INPUT_DATA stub is used for setup and is also used by some other Fortran programs. The shared stub information is as follows:
 
 * BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS: These numbers represent the minimum value of an integral before it will be written off as negligible. The first number is for atomic orbital basis function integrals and the second is for auxiliary function integrals.
@@ -24,6 +27,12 @@ This program is responsible for computing quantities that are used repeatedly in
 
 This program is responsible for driving the SCF cycle. In principle it is possible to compute all desirable quantities (density of states, bond-order, effective charge, optical properties, etc.) within main after the SCF cycle finishes. In practice, the desirable quantities are often computed separately as a post-SCF calculation. The idea is that one may want to use a different number or distribution of k-points or a different basis set for the post-SCF portion than for the SCF portion. This is certainly the case when computing the symmetric band structure (i.e., the traditional band structure diagrams between high-symmetry points in the Brillouin zone).
 
+**Command line parameters for main**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* excitedQN: Two integer code used to indicate which (if any) orbitals of the core orbitals in the system should be considered for electron excitation. For the first number (0,1,2,3,4,...) implies (ground state, K, L, M, N, ...) for the n quantum number. (The ground state zero is the default and it implies no excitation.) For the second number (0,1,2,3,...) implies (s, p, d, f, ...) type orbital excitation. NOTE: the input file must be prepared such that one (and only one) atom has its core basis functions included (i.e., not orthogonalized) for this excitation to have any meaning.
+* doDOS: (0,1) = (do not,do) compute the density of states within main following the end of the SCF cycle.
+* doBond: (0,1) = (do not,do) compute the bond order and effective charge within main following the end of the SCF cycle.
+
 **MAIN_INPUT_DATA stub**: This stub is specifically for the main program. The main stub information is as follows:
 
 * LAST_ITERATION: If the SCF cycle fails to converge within this many iterations, then the SCF process is halted. Note importantly though that the program does not die so as to halt any further computation. I.e., even if it fails to converge the rest of the calculations (e.g., DOS, optical properties, etc.) will still be performed.
@@ -33,21 +42,50 @@ This program is responsible for driving the SCF cycle. In principle it is possib
 * RELAXATION_FACTOR: This may also be understood as a mixing ratio between the current iteration and the next guess. The default behavior is to use a weighting factor of 0.8 on the current set of potential coefficients and a weighting factor of 0.2 on the proposed next guess for the potential coefficients.
 * EACH_ITER_FLAGS__TDOS: If one wants to study the SCF process itself by computing additional information upon each iteration, then it is possible to set flags here to do that. Currently, it is only possible to compute the TDOS with each iteration. Setting this value to 1 will request that a TDOS curve be produced with each iteration.
 * PLUSUJ_FORM__NUM_ITEMS: In the even that one would like to add an on-site Coulomb term, then this is how it is turned on. The first number is used to indicate whether independent U and J terms will be given to individual atoms, to groups of atoms identified by their type, or to groups of atoms identified by their elemental designation. The second number expresses how many of those groups there will be.
-* IS__U__J: If the NUM_ITEMS portion of the previous tag is non-zero, then
+* ID__U__J: If the NUM_ITEMS portion of the previous tag is non-zero, then the next NUM_ITEMS lines after this tag should contain the following triads of numbers: (1) an ID number that is equal to an atom number if the on-site targets are identified by atom or by one of the numbers in the ATOM_TYPE_ID__SEQUENTIAL_NUMBER tag in the `olcao.dat` file (first number for element ID, last number for type ID); (2) the Hubbard U value in eV; (3) the Hund J value in eV.
+* NUM_SPLIT_TYPES__DEFAULT_SPLIT: When a spin polarized calculation is performed an initial "kick" is used to separate the up and down charge densities. The default numbers here are 0 for the NUM_SPLIT_TYPES and 0.01 for the DEFAULT_SPLIT. This selection applies a uniform kick to all atoms of each type (only during the first iteration of a spin-polarized calculation). The kick shifts 1% of the charge into a polarized state, meaning that the difference between the up and down charge density is equal to 1% of the total charge density. If the NUM_SPLIT_TYPES is non-zero then the kick magnitude given by DEFAULT_SPLIT is first applied to all types and then the next tag is used to permit special kick magnitudes to select atomic types.
+* TYPE_ID__SPIN_SPLIT_FACTOR: The number given for NUM_SPLIT_TYPES in the previous tag indicates the number of lines that should follow this tag. For each line, the type ID that should have a non-default spin kick is given as the first number and then the kick factor is given as the second number on each line. The kick factor should be a number between -1.0 and 1.0.
 
 #### Intg (Post-SCF)
 
 This program will compute all of the same integrals (overlap, kinetic energy, nuclear-electron, and electron-electron) that are computed in setup. Interestingly, the most time-consuming integral (three-center electron-electron) can be performed with a much more efficient algorithm in this program _because the electronic potential coefficients are already known_. The electronic potential coefficients were either computed already from the SCF cycle or they are being provided through some other means as input to intg (perhaps from a reasonable guess). Then, because there is no need to perform an SCF cycle the data storage requirements are also substantially reduced. (All of the integral matrices except the overlap can be added on top of each other instead of needing to be stored separately as in main.) Further, the integral matrix elements are computed only up until the k-point shift needs to be applied. Combining these traits, it should be observed that a non-SCF OLCAO calculation can be performed very quickly and that the results (while not of _very_ high accuracy) are likely to be a reasonable representation of the electronic structure.
 
+**Command line parameters for intg**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* doMOME: (0,1) = (do not,do) compute the momentum matrix elements within intg at this time. If selected, then all of the usual integrals are computed first and then the momentum matrix elements are computed _in addition_ to those integrals.
+
+**Integrals stub**: There is no stub in the `olcao.dat` file that is specifically for the intg program.
+
 #### Band (Post-SCF)
 
 This program solves the eigenvalue problem (H Psi = Lambda S Psi; where H is the Hamiltonian matrix computed from intg as the sum of the kinetic energy, nuclear-electron, and electron-electron matrices, S is the overlap matrix, Psi is the wave function (eigenvectors), and Lambda is the eigenvalues. The solution is obtained one k-point at a time so that the memory requirements are also fairly minimal. It should be noted that because the intg program produced k-point independent matrix elements the k-point shift must first be applied in band before the eigenvalue problem can be solved. The benefit of this is that practically any number of k-points can be computed and they can be different than any ones that might have been used in an associated SCF (setup + main) calculation.
 
-The band program produces the energy eigenvalues, the wave function state eigenvectors, and also produces matrix elements from the overlap orthogonalization process that can be used for later orthogonalization of momentum matrices or other matrices if needed.
+The band program is typically used for two different purposes:
+* In the first case, a normal k-point mesh structure (e.g., Monkhorst-Pack) is provided via a separate input file. Then, this program will be used to compute the state energies (eigenvalues), the wave function statevectors (eigenvectors), and also the matrix elements from the overlap orthogonalization process that can be used for later orthogonalization of momentum matrices or other matrices if needed.
+* In the second case, the k-points provided by the separate input file are ignored and a new set of k-points is generated based on instructions given in a stub of the `olcao.dat` file (see below). This new set of k-points is used to compute only the state energies (eigenvalues) so as to assemble a symmetric band structure diagram. (In future work, the eigenvectors may again be computed (optionally) so as to permit decomposition of the symmetric band structure according to 
 
-#### PDOS (Post-SCF)
+**Command line parameters for band**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* doSYBD: (0,1) = (do not,do) compute the symmetric band structure within band. If this option is turned off, then a standard band structure is computed on a given k-point mesh. If this option is turned on, then the symmetric band structure is computed according to the SYBD_INPUT_DATA stub discussed below.
 
-This program is used to compute the total and partial density of states. 
+**Band stub**: There is no stub in the `olcao.dat` file that is specifically for the band program.
+
+**SYBD_INPUT_DATA stub**: This stub is specifically for the situation where the band program is being used to compute the symmetric band structure.
+* The first line after the above tag requires three integer numbers: (1) the number of special high-symmetry k-points that will serve as vertices in a k-point path through the Brillouin zone; (2) the number of k-points that will be used to fill in the space between the vertices (i.e., the number of actual points on the path); and (3) a (0,1) flag that is used to indicate whether the coordinates for the high-symmetry k-points will be expressed in (ABC fractional, XYZ Cartesian) coordinates.
+* The next set of lines (equal in number to the number of special high-symmetry k-points) will contain coordinates of the high-symmetry k-points in either ABC fractional or XYZ Cartesian as determined previously. In any case, the coordinates are for points within reciprocal space and are not real space coordinates.
+
+#### DOS (Post-SCF)
+
+This program is used to compute the total and partial density of states.
+
+**Command line parameters for dos**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* excitedQN: Two integer code used to indicate which (if any) orbitals of the core orbitals in the system should be considered for electron excitation. For the first number (0,1,2,3,4,...) implies (ground state, K, L, M, N, ...) for the n quantum number. (The ground state zero is the default and it implies no excitation.) For the second number (0,1,2,3,...) implies (s, p, d, f, ...) type orbital excitation. NOTE: the input file must be prepared such that one (and only one) atom has its core basis functions included (i.e., not orthogonalized) for this excitation to have any meaning.
+
+**DOS_INPUT_DATA stub**: This stub is specifically for the dos program. The dos stub information is described here on a line-by-line basis:
+* Energy Delta and Sigma broadening: The first number is a real number with a default value of 0.01 that represents the width of the energy bucket (in eV) that is used to accumulate a DOS histogram. The second number is a real number with default value of 0.1 that represents the full width at half the maximum height (FWHM) (in eV) of the Gaussian function that will be convoluted with the DOS data so as to broaden them.
+* The minimum energy and maximum energy for which to produce DOS output data. (Default values are -30.0 and 30.0.)
+* Partial DOS (PDOS) output control code: The options are (0,1,2,3) which correspond to (PDOS according to types, the total DOS of each atom, the DOS of each atom broken down according to n and l quantum numbers, and the DOS of each atom broken down according to n, l, and m quantum numbers). The default value is zero.
 
 #### Bond (Post-SCF)
 
