@@ -1,10 +1,10 @@
-### Overview
+## Overview
 
 The OLCAO Program Suite comprises three parts (input generation, program execution, and results analysis) that all use a command line interface. The input generation component is built around the concept of a minimalistic skeleton input file called olcao.skl and a Perl script called makeinput. Other support scripts such as modStruct, vasp2skl, pdb2skl, and nanoTube.py can be used to create olcao.skl files from other data formats or modify them in systematic ways. The program execution component is built around a Perl script called olcao, which will run a prescribed sequence of Fortran 90 executable programs according to the type of calculation requested. The results analysis component comprises many different Perl and Python scripts and programs for collecting, organizing, and displaying the computed data in a wide variety of ways.
 
 Appendix C of the OLCAO book (Wai-Yim Ching, Paul Rulis, "_Electronic Structure Methods for Complex Materials: The Orthogonalized Linear Combination of Atomic Orbitals_", Oxford, UK: Oxford University Press; 2012. Available from: [http://dx.doi.org/10.1093/acprof:oso/9780199575800.001.0001](http://dx.doi.org/10.1093/acprof:oso/9780199575800.001.0001)) provides considerable guidance and information about the OLCAO program suite. You are strongly encouraged to reference this text while learning about the OLCAO method. However, it should be mentioned that because the book was published in 2012 there are now some discrepancies between the content in the book and the current state of the package. The current Wiki will serve as the authoritative source for information about the OLCAO method and it will endeavor to identify any and all such discrepancies.
 
-### Primary Fortran Programs
+## Primary Fortran Programs
 
 Each of the primary Fortran programs is provided with a small set of input files. The most important file is the `olcao.dat` input file which is described at some length in Appendix C of the OLCAO book. The `olcao.dat` file can be divided into a few key sections. The first section describes the atomic orbital basis set, the second section gives the definition of the nuclear and electronic potential, the third (very short) section gives the exchange correlation mesh parameters, and the fourth section provides a series of so-called "stubs". The first stub provides little bits of miscellaneous information that are relevant to multiple OLCAO Fortran programs. The remaining stubs each hold little bits of information that are relevant only to specific individual programs.
 
@@ -83,13 +83,43 @@ This program is used to compute the total and partial density of states.
 * excitedQN: Two integer code used to indicate which (if any) orbitals of the core orbitals in the system should be considered for electron excitation. For the first number (0,1,2,3,4,...) implies (ground state, K, L, M, N, ...) for the n quantum number. (The ground state zero is the default and it implies no excitation.) For the second number (0,1,2,3,...) implies (s, p, d, f, ...) type orbital excitation. NOTE: the input file must be prepared such that one (and only one) atom has its core basis functions included (i.e., not orthogonalized) for this excitation to have any meaning.
 
 **DOS_INPUT_DATA stub**: This stub is specifically for the dos program. The dos stub information is described here on a line-by-line basis:
-* Energy Delta and Sigma broadening: The first number is a real number with a default value of 0.01 that represents the width of the energy bucket (in eV) that is used to accumulate a DOS histogram. The second number is a real number with default value of 0.1 that represents the full width at half the maximum height (FWHM) (in eV) of the Gaussian function that will be convoluted with the DOS data so as to broaden them.
+* DOS Energy Delta and Sigma broadening: The first number is a real number with a default value of 0.01 that represents the width of the energy bucket (in eV) that is used to accumulate a DOS histogram. The second number is a real number with default value of 0.1 that represents the full width at half the maximum height (FWHM) (in eV) of the Gaussian function that will be convoluted with the DOS data so as to broaden them.
 * The minimum energy and maximum energy for which to produce DOS output data. (Default values are -30.0 and 30.0.)
 * Partial DOS (PDOS) output control code: The options are (0,1,2,3) which correspond to (PDOS according to types, the total DOS of each atom, the DOS of each atom broken down according to n and l quantum numbers, and the DOS of each atom broken down according to n, l, and m quantum numbers). The default value is zero.
 
 #### Bond (Post-SCF)
 
+This program is used to compute bond orders (strengths of bonds between atoms) and effective charges on individual atoms.
+
+**Command line parameters for bond**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* excitedQN: Two integer code used to indicate which (if any) orbitals of the core orbitals in the system should be considered for electron excitation. For the first number (0,1,2,3,4,...) implies (ground state, K, L, M, N, ...) for the n quantum number. (The ground state zero is the default and it implies no excitation.) For the second number (0,1,2,3,...) implies (s, p, d, f, ...) type orbital excitation. NOTE: the input file must be prepared such that one (and only one) atom has its core basis functions included (i.e., not orthogonalized) for this excitation to have any meaning.
+
+**BOND_INPUT_DATA stub**: This stub is specifically for the bond program. The bond stub information is described here on a line-by-line basis:
+* Maximum bond length: A real number that is used to define a cutoff beyond which bonds will not be looked for. The current default value is 3.5 angstroms.
+* BOND Energy Delta and Sigma broadening: These values only have meaning if an excited quantum number was also provided on the command line. In that case an energy-dependent bond order calculation is performed for bonds involving the excited atom. The first number is a real number with a default value of 0.01 that represents the width of the energy bucket (in eV) that is used to accumulate quantities in an energy-dependent bond order. The second number is a real number with default value of 0.1 that represents the full width at half the maximum height (FWHM) (in eV) of the Gaussian function that will be convoluted with the energy-dependent bond order data so as to broaden them.
+* The minimum energy and maximum energy for which to produce energy-dependent bond order data. (Default values are -30.0 and 30.0.)
+* A (0,1) flag for requesting that the (new,old) style of data output be used. The old style is a bit more human readable, but the new style is more easily read by a computer program. Thus, the new style is integrated with other scripts.
+* A (0,1) flag for turning (off,on) a calculation that seeks to find and quantify any possible three-center bonds.
+* Maximum number of neighbor atoms: a single integer number that limits the number of bonds that a single atom can be considered to have. The default value is 20.
+
 #### Optc (Post-SCF)
+
+This program is used to compute a wide variety of spectral properties including valence band optical and core-level (XANES/ELNES) as well as other types of properties such as the energy-dependent electrical conductivity (Sigma(E)).
+
+**Command line parameters for optc**:
+* basisCode: Single integer code used to indicate the type of basis set to use. 1 = Minimal Basis,  2 = Full Basis,  3 = Extended Basis.
+* State set: A single integer code (0,1,2) used to indicate what types of states to consider transitions between from the options of (valence band optical, core-level, and Sigma(E)). Essentially, this option defines what type of calculation this program will perform.
+* excitedQN: Two integer code used to indicate which (if any) orbitals of the core orbitals in the system should be considered for electron excitation. For the first number (0,1,2,3,4,...) implies (ground state, K, L, M, N, ...) for the n quantum number. (The ground state zero is the default and it implies no excitation.) For the second number (0,1,2,3,...) implies (s, p, d, f, ...) type orbital excitation. NOTE: the input file must be prepared such that one (and only one) atom has its core basis functions included (i.e., not orthogonalized) for this excitation to have any meaning.
+* serialXYZ: A flag (0,1) used to indicate that the x, y, and z axial components of any spectral transitions should be computed (serially,simultaneously) with regard to the computer memory needed and the algorithm used. (I.e., a serial calculation will allocate space to do one axis at a time while a simultaneous calculation will allocate space to do all three axes at the same time.) The simultaneous method is faster but more memory intensive.
+
+There are three sets of stub data for this program corresponding to each of the different types of calculations that the program can perform. There is a stub for the core-level spectral calculations (called the photo-absorption cross section calculations, or PACS calculations for XANES/ELNES), a stub for the valence band optical properties calculation (OPTC, real and imaginary dielectric functions), and a stub for the energy-dependent conductivity (SIGE, Sigma(E)) calculation.
+
+**PACS_INPUT_DATA stub**: This stub is specifically for the PACS calculation within the optc program. The PACS stub information is described here on a line-by-line basis:
+* Excited atom number: A single integer number that identifies the atom number of the atom with its core orbital basis functions included (i.e., not orthogonalized out).
+* PACS Energy Delta and Sigma broadening: These values only have meaning if an excited quantum number was also provided on the command line. In that case an PACS calculation is performed within the optc program. The first number is a real number with a default value of 0.01 that represents the width of the energy bucket (in eV) that is used to accumulate quantities in the XANES/ELNES PACS spectrum. The second number is a real number with default value of 0.5 that represents the full width at half the maximum height (FWHM) (in eV) of the Gaussian function that will be convoluted with the XANES/ELNES PACS data so as to broaden them.
+* Energy range control: Instead of plotting spectra over a defined range as is done for the valence band optical spectra (e.g., 0eV to +45 eV) the PACS spectra are plotted from just before the energy onset up to some limit. Two real numbers are provided here which define that range. The first number is the onset energy slack in eV (defaults to 5eV). This is the number of eV before the onset that the data will include. (Normally this data is mostly filled with zeros, but is makes for a better looking plot.) The second number is the amount of energy beyond the bottom of the slack energy for which any transitions will be computed (defaults to 50eV).
+* Excitable core orbitals: A single integer number that defines the number of core orbitals that could be considered for excitation.
 
 #### Wave (Post-SCF)
 
