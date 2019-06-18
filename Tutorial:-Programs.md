@@ -14,15 +14,26 @@ This program is responsible for computing quantities that are used repeatedly in
 
 **SHARED_INPUT_DATA stub**: This is not a stub that is specifically for the setup program. Any information in the SHARED_INPUT_DATA stub is used for setup and is also used by some other Fortran programs. The shared stub information is as follows:
 
-* BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS: 
-* NUM_STATES_TO_USE: There are three numbers for the minimal, full, and extended basis sets. 
-* NUM_ELECTRONS: The number of electrons in the system.
-* THERMAL_SMEARING_SIGMA__SIGMA_CUTOFF: When populating electronic states this can be used to turn on thermal smearing. If the sigma (first number) is anything other than zero, then it is interpreted as a thermal smearing energy in electron volts. (Common values include ) When turned on, the range of the smearing function is controlled by the sigma cutoff. The default number (11.5) should provide ~99.999%. is used to tell the program to if thermal smearing is turned on performing 
-* FERMI_LEVEL_SEARCH_LIMIT:
+* BASISFUNCTION_AND_ELECTROSTATIC_CUTOFFS: These numbers represent the minimum value of an integral before it will be written off as negligible. The first number is for atomic orbital basis function integrals and the second is for auxiliary function integrals.
+* NUM_STATES_TO_USE: There are three numbers for the minimal, full, and extended basis sets. The default values are computed as being equal to 2.5 times the number of electrons in the system. This number can be modified with the -statefactor command line parameter which is used to change the 2.5.
+* NUM_ELECTRONS: The number of electrons in the system. This is governed by the number of atoms of each type of element.
+* THERMAL_SMEARING_SIGMA__SIGMA_CUTOFF: When populating electronic states this can be used to turn on thermal smearing. If the sigma (first number, given in eV) is anything other than zero, then it is interpreted as a thermal smearing energy. (Conversion to Kelvin can be done via multiplication by 11604.505 if you want to know the temperature of the energy (in eV) that you provide as input. Common values include 0.025, 0.005, 0.5, and 1.0 which convert to ~290K, ~580K, ~5800K, and ~11600K) When turned on, the maximum range over which smearing will extend is controlled by the sigma cutoff (given in eV). The default number (11.5) should provide ~99.999%. is used to tell the program to if thermal smearing is turned on performing 
+* FERMI_LEVEL_SEARCH_LIMIT: This is used to set boundaries on the search for the Fermi level when using thermal smearing. The given quantity as a default is adequate for all practical purposes.
 
 #### Main (SCF)
 
 This program is responsible for driving the SCF cycle. In principle it is possible to compute all desirable quantities (density of states, bond-order, effective charge, optical properties, etc.) within main after the SCF cycle finishes. In practice, the desirable quantities are often computed separately as a post-SCF calculation. The idea is that one may want to use a different number or distribution of k-points or a different basis set for the post-SCF portion than for the SCF portion. This is certainly the case when computing the symmetric band structure (i.e., the traditional band structure diagrams between high-symmetry points in the Brillouin zone).
+
+**MAIN_INPUT_DATA stub**: This stub is specifically for the main program. The main stub information is as follows:
+
+* LAST_ITERATION: If the SCF cycle fails to converge within this many iterations, then the SCF process is halted. Note importantly though that the program does not die so as to halt any further computation. I.e., even if it fails to converge the rest of the calculations (e.g., DOS, optical properties, etc.) will still be performed.
+* CONVERGENCE_TEST: This is the criterion by which the SCF process is determined to have converged or not converged. If there are no terms in the potential function that change by more than this amount, then the system is said to have converged.
+* XC_CODE: Consult the numbers in the $OLCAO_DIR/share/xc_code.dat file. A different exchange correlation functional will be used depending on the number that you select from that file. If the functional is spin polarized, then a spin-polarized calculation will be performed. If the functional is relativistic, then a relativistic calculation will be performed.
+* FEEDBACK_LEVEL: The number of previous iterations of the SCF cycle that are used to inform the next step. This can be any integer number but experience has shown that the default value of 2 tends to work best.
+* RELAXATION_FACTOR: This may also be understood as a mixing ratio between the current iteration and the next guess. The default behavior is to use a weighting factor of 0.8 on the current set of potential coefficients and a weighting factor of 0.2 on the proposed next guess for the potential coefficients.
+* EACH_ITER_FLAGS__TDOS: If one wants to study the SCF process itself by computing additional information upon each iteration, then it is possible to set flags here to do that. Currently, it is only possible to compute the TDOS with each iteration. Setting this value to 1 will request that a TDOS curve be produced with each iteration.
+* PLUSUJ_FORM__NUM_ITEMS: In the even that one would like to add an on-site Coulomb term, then this is how it is turned on. The first number is used to indicate whether independent U and J terms will be given to individual atoms, to groups of atoms identified by their type, or to groups of atoms identified by their elemental designation. The second number expresses how many of those groups there will be.
+* IS__U__J: If the NUM_ITEMS portion of the previous tag is non-zero, then
 
 #### Intg (Post-SCF)
 
