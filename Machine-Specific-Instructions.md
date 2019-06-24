@@ -44,13 +44,13 @@ You should now be good to go on Lewis.
 ### Joey (University of Missouri - Kansas City)
 You will need to edit your `.bashrc` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
 
-# Source program environment setup scripts.
+    # Source program environment setup scripts.
     source ~/.olcao 
     export PATH=$HOME/bin:$PATH
     export CC=gcc
     export CXX=g++
     export FC=h5fc
-    export PS1="[\[\e[01;36m\]\u@lewis\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
+    export PS1="[\[\e[01;36m\]\u@joey\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
     
     # Make a bunch of aliases.
     alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'
