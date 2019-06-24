@@ -1,20 +1,20 @@
-Perl libraries have typically been the source of the most headache in a typical OLCAO install, typically due to the usage of very old versions of Perl on most clusters or HPC resources. Luckily, we have developed workarounds for most of the common issues.
+Perl libraries have typically been the source of the most headaches in a typical OLCAO install. Fortunately, on many machines the necessary libraries are already installed (Lewis and Joey UM System computers) or they can be installed with fairly little effort. If you are working on an high-performance computing (HPC) system that is administered by someone else then you should probably just ask them to install the necessary Perl modules (Math::MatrixReal and Inline::C).
 
-There are two common cases for the installation of Perl libraries: For installing on a personal computer (such as ubuntu in virtual box) follow Option **A**. For installation on a cluster (such as Sirius at UMKC, or Lewis cluster at MU) follow option **B** below.
+If you have to do it yourself, then there are two common cases for the installation of Perl libraries: For installing on a personal computer (such as Ubuntu in virtual box) follow Option **A**. For installation on a cluster (i.e., for yourself in your own home directory) follow option **B** below.
 
-##### A) Installation on a personal Linux or OS X machine
+##### A) Installation on a personal Linux or OS X machine:
 
 Due to the access to the latest versions of perl and having `sudo` rights, installation of Perl libraries in a personal computer is very straight forward. 
 
-* Enter the command `sudo cpan`
-* If this is the first time you're running cpan, follow the instructions on screen to configure cpan. Make sure to select [sudo] when the question of "how to install packages" comes up. This simplifies things down the line.
+* Enter the command `sudo cpan`.
+* If this is the first time that you are running cpan, follow the on-screen instructions to configure cpan. Make sure to select [sudo] when the question of "how to install packages" comes up. This simplifies things down the line.
 * Once you are done with configurations, you should see the cpan prompt `>cpan` on your screen
 * type `install Inline` (the I in Inline is capital). You should be asked a question about if you want to install `Inline::C`. Press enter. If all goes well, you should see something along the lines of `installation: OK` at the end.
 * type `install Math::MatrixReal` to install that library.
 * Exit cpan by typing `exit`.
-* Check for correct installation by issuing the commands `perl -e "use Math::MatrixReal"`. If you do not see any error messages, you have successfully installed that module. 
+* Check for correct installation by issuing the commands `perl -e "use Math::MatrixReal"`. If you do not see any error messages, you have (probably) successfully installed that module. Proceed to the end of this document for further instructions
 
-##### B) Installation on a cluster or other HPC resources
+##### B) Installation on a cluster or other HPC resources:
 
 If you have the option, it is strongly suggested that you put in a software request ticket to your system administrator asking them to install the perl libraries for you (and everyone else on the system). The libraries that are needed include: Math::MatrixReal and Inline::C. On the UM Lewis computer, you can just use the command `module load perl/perl5lib` to load all the necessary perl modules. You should put that command into your ~/.bash_profile file so that the perl modules are loaded every time you log in.
 
