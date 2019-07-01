@@ -44,7 +44,7 @@ Prior to continuing with the actual install of OLCAO you may find it helpful to 
     * Take a moment to look over the other environment variables to see if there are any you with so change. For example, if you use the VASP program you may want to redefine the location of the VASP potential files so that OLCAO file conversion scripts will interface correctly with VASP.
 * Once you are done editing the `.olcao` file you should copy it to your $HOME with `cp .olcao $HOME`.
 * Finally, you will need to edit your `$HOME/.bash_profile` file or `$HOME/.bashrc` file (or other shell initialization script as per your preference).
-    * Add the line `source .olcao` near the beginning.
+    * Add the line `source ~/.olcao` near the beginning.
     * Then, after that you may consider adding the following aliases:  
 `alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'`  
 `alias cmakerelease='cmake ../.. -DCMAKE_BUILD_TYPE=RELEASE'`  
