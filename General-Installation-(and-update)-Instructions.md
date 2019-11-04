@@ -85,11 +85,14 @@ This should be all the things you need to install the OLCAO package. Happy compu
 
 #### Updating OLCAO
 
-If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple. Do the following steps:
+If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple if you are not doing any development yourself. Do the following steps:
 
 * Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `origin git@github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add olcao github.com/UMKC-CPG/olcao.git`.
-* Pull the newest changes `git fetch origin`. This should show you all the changes (if any).
+* An assumption is that you are updating your local master branch which you can get to with `git checkout master`.
+* If you know for certain that you want to merge the github version into your current branch you can use `git pull`. Done!
+* If you just want to see the changes you can use `git fetch origin`. This should show you all the changes (if any).
+* If you like what you see, then you can then merge the origin/master into your own local master with `git merge master origin/master`.
 * If there are changes and you wish to install them, go to the "build/release" directory, and `make`.
-* Follow this by `make install`. You should not need to run cmake again, changes will be automatically detected.
+* Follow this by `make install`. Usually you should not need to run cmake again, changes will be automatically detected.
 
 You are now up to date!
