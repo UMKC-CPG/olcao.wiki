@@ -80,7 +80,7 @@ This should be all the things you need to install the OLCAO package. Happy compu
 #### Testing the Install
 
 * Run `unpackOLCAODB` from anywhere. If all of the scripts were installed correctly, then this should spend a bit of time (5-15 seconds or so) and then return with no errors or other output.
-* Go to the tutorial/test directory `cd $OLCAO_DIR/tutorial/test` and run the `./testOLCAO` script that is there. If all goes well, you should see a report printed to the screen indicating success of various test calculations. Success in this case means that a calculation you are running now produces output that matches with previously computed data.
+* Go to the check directory `cd $OLCAO_DIR/check` and run the `runCheck` script. If all goes well, you should see a report printed to the screen indicating success of various test calculations. Success in this case means that a calculation you are running now produces output that matches with previously computed data.
 * If things are not working well at this point you should probably contact your system administrator to save yourself time. Consider providing your administrator with your environment `env`, a copy-paste of any errors that were dumped to the screen, the `runtime` file if present, the `intermediate/fort.20` file if present, and the directory where you are doing this work when you ask for help.
 
 #### Updating OLCAO
