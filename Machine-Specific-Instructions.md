@@ -22,12 +22,14 @@ Installing OLCAO on Lewis requires that you compile your own version of HDF5 (fo
     # Load necessary modules.
     module purge
     module load gcc
+    module unload zlib/zlib-1.2.11-gcc-10.1.0
     module load intel
     module load python/python-2.7.14-intel-16.0.2-tk
     module load gnuplot/gnuplot-5.2.2-python-2.7.14-tk-intel-16.0.2-x11
-    module load perl/perl-5.26.2-intel-16.0.2
-    module load perl/perl5lib-intel-16.0.2
-    module load cmake/cmake-3.6.1-intel
+    module load perl/perl-5.32.0-intel-16.0.2
+    module load perl5lib/8.15.2019-intel-16.0.2
+    module load intel-mkl/intel-mkl-2018.2.199
+    module load cmake/cmake-3.18.4-intel
 
 An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
 
