@@ -64,9 +64,10 @@ You will need to edit your `.bashrc` file so that it contains the following alon
     # Load necessary modules.
     module purge
     module load cmake
-    module load gnu7
-    module load openblas/0.2.20
-    module load gnu7/hdf5/1.10.2
+    module load gnu8
+    module load openblas/0.3.7
+    module load vim8
+    module load hdf5
 
 An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
 
