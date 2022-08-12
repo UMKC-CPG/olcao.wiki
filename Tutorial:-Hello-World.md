@@ -15,14 +15,14 @@
 ### Make an "olcao.skl" skeleton file:
 Copy the following into a new olcao.skl file. E.g., use: `cat > olcao.skl` and paste.
 > title
-> 'Wyckoff, R. W. G.'
-> _publ_section_title
-> ;
->  Second edition. Interscience Publishers, New York, New York
-> ;
-> _journal_name_full               'Crystal Structures'
-> _journal_page_first              7
-> _journal_page_last               83
+'Wyckoff, R. W. G.'
+_publ_section_title
+;
+ Second edition. Interscience Publishers, New York, New York
+;
+_journal_name_full               'Crystal Structures'
+_journal_page_first              7
+_journal_page_last               83
 > _journal_volume                  1
 > _journal_year                    1963
 > end
