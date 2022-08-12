@@ -5,7 +5,8 @@
 1. Use post-processing scripts to prepare the output for easy plotting in your favorite tool.
 
 ## Hello World example
-* Set up the environment (assuming that you followed the previously given installation instructions and have set up the environment variables as instructed there).
+### Set up the environment
+* Confirm that you followed the [previously given installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions) and have set up the environment variables as instructed there.
 * Go to the OLCAO directory: `cd $OLCAO_DIR`.
 * Make and enter directories for your calculations: `mkdir -p jobs\tutorial\diamond`, `cd jobs\tutorial\diamond`.
 
