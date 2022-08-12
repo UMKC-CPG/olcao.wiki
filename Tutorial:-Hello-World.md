@@ -35,4 +35,14 @@ Copy the following (built by hand from information found at the www.crystallogra
     supercell 1 1 1
     full
 
-Most parts are self-explanatory. Some tricky parts are that the space group name must match a name in the OLCAO space group data base that can be found in `$OLCAO_DIR/share/spaceDB`. There, you will find space groups listed by special ASCII name and number (with letter-based differentiation based on the choice of origin). Space group information was obtained from the [Hypertext Book of Crystallographic Space Group Diagrams and Tables](http://img.chem.ucl.ac.uk/sgp/mainmenu.htm).
+Most parts are self-explanatory. One tricky parts is that the space group name must match a name in the OLCAO space group data base that can be found in `$OLCAO_DIR/share/spaceDB`. There, you will find space groups listed by special ASCII name and number (with letter-based differentiation based on the choice of origin). Space group information was obtained from the [Hypertext Book of Crystallographic Space Group Diagrams and Tables](http://img.chem.ucl.ac.uk/sgp/mainmenu.htm).
+
+Other information about the format of the olcao.skl file can be found in the `StructureControl.pl` Perl library script. Specifically, the readOLCAOSkl subroutine has some extensive documentation about the contents of the `olcao.skl` file.
+
+### Run the `makeinput` script.
+After preparing the `olcao.skl` file, you need to run the `makeinput` script to convert the skeleton file into a complete set of OLCAO input files. Almost all scripts in the OLCAO suite include a `-help` option that will print out information about how to use the script. So, `makeinput -help` will explain how to use the `makeinput` script. For our Hello World purposes we will just directly run the script with `makeinput -kp 10 10 10` to request a 10x10x10 Monkhorst-Pack k-point mesh for both the self-consistent field (SCF) and post-SCF parts of the calculation.
+
+Ideally, the script should print a few lines reporting its progress through different stages of the input file-set generation and you should receive no errors. In this case a few new files and an `inputs\` directory with additional files should have been created.
+
+### Run the `olcao` script.
+After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `olcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `olcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `olcao` command individually and sequentially.
