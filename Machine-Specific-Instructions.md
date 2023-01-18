@@ -26,10 +26,10 @@ Installing OLCAO on Lewis requires that you compile your own version of HDF5 (fo
     module load intel
     module load python/python-2.7.14-intel-16.0.2-tk
     module load gnuplot/gnuplot-5.2.2-python-2.7.14-tk-intel-16.0.2-x11
-    module load perl/perl-5.32.0-intel-16.0.2
+    module load perl/5.32.0-intel
     module load perl5lib/8.15.2019-intel-16.0.2
     module load intel-mkl/intel-mkl-2018.2.199
-    module load cmake/cmake-3.18.4-intel
+    module load cmake/3.18.4-intel
 
 An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
 
@@ -45,14 +45,6 @@ You should now be good to go on Lewis.
 
 ### Joey (University of Missouri - Kansas City)
 You will need to edit your `.bashrc` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
-
-    # Source program environment setup scripts.
-    source ~/.olcao 
-    export PATH=$HOME/bin:$PATH
-    export CC=gcc
-    export CXX=g++
-    export FC=h5fc
-    export PS1="[\[\e[01;36m\]\u@joey\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
     
     # Make a bunch of aliases.
     alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'
@@ -68,6 +60,14 @@ You will need to edit your `.bashrc` file so that it contains the following alon
     module load openblas/0.3.7
     module load vim8
     module load hdf5
+
+    # Source program environment setup scripts.
+    source ~/.olcao 
+    export PATH=$HOME/bin:$PATH
+    export CC=gcc
+    export CXX=g++
+    export FC=h5fc
+    export PS1="[\[\e[01;36m\]\u@joey\[\e[m\]:\[\e[01;37m\]\W\[\e[m\]]\\$ "
 
 An alternative approach you could use would be to create a script called `loadolcao` which would purge your environment of any potential conflict points and then load only the above specifics that are needed to compile and run OLCAO. You can do as you please.
 
