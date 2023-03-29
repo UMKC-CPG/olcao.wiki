@@ -4,4 +4,4 @@
 
 This purpose of this wiki is to aid in the installation and use of the OLCAO package.
 
-For general installation instructions, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-instructions).
+For general installation instructions, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions).
