@@ -1,3 +1,40 @@
+## Hellbender (University of Missouri - Columbia)
+
+Installing OLCAO on Hellbender requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Then you will need to edit your `.bash_profile` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
+
+Clone olcao from github into your repository.
+Make sure you can access the CPG share: /cluster/VAST/rulisp-lab/cpg
+In the CPG Share go to the "environments" directory and find all the hidden ".something" files.
+Merge the contents of the hidden with your own home directory files.
+Do a "conda init bash" or maybe "mamba init bash" at some point.
+If setting up OLCAO yourself on some other machine, import the necessary conda environment.
+name: olcao
+channels:
+  - conda-forge
+  - https://conda.software.inl.gov/public
+  - defaults
+dependencies:
+  - python
+  - sympy
+  - ca-certificates
+  - openssl
+  - numpy
+  - scipy
+  - vedo
+  - matplotlib
+  - veusz
+  - certifi
+  - atomman
+  - gfortran
+  - perl
+  - perl-app-cpanminus
+prefix: /cluster/VAST/rulisp-lab/cpg/mamba/envs/olcao
+
+Additionally: install perl Math::MatrixReal; Inline::C
+Store commands
+
+Need to update the CMakeLists.txt file on Github to show updated compile options.
+
 ## Lewis (University of Missouri - Columbia)
 
 Installing OLCAO on Lewis requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Then you will need to edit your `.bash_profile` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
