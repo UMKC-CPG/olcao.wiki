@@ -19,7 +19,7 @@ The full requirements of the OLCAO package are as follow:
 
 * Python (version 3)
 * Dependencies:
- - sympy
+** sympy
  - numpy
  - scipy
  - pandas
