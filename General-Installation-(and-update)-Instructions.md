@@ -2,20 +2,20 @@
 
 The full requirements of the OLCAO package are as follows:
 
-###### Compilers and build environment:
+##### Compilers and build environment:
  
 * A C compiler
 * A Fortran compiler capable of compiling Fortran 90/95 (e.g., gfortran or ifort).
 * The cmake (version >= 3.1.0) and GNU make programs.
     * The cmake executable may just be `cmake` but it might be `cmake3` depending on your machine.
 
-###### Perl and Perl libraries:
+##### Perl and Perl libraries:
 
 * Perl (version 5.8.8 or later)
 * Inline::C
 * Math::MatrixReal
 
-###### Python and Python libraries
+##### Python and Python libraries
 
 * Python (version 3)
 * sympy
@@ -27,7 +27,7 @@ The full requirements of the OLCAO package are as follows:
 * veusz (optional)
 * perl-app-cpanminus (optional)
 
-###### Other requirements:
+##### Other requirements:
 
 * Linear algebra libraries (lapack and blas, mkl, atlas, etc.)
 * HDF5 (including the Fortran interface and deflate filter)
