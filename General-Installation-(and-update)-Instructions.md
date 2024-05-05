@@ -18,15 +18,14 @@ The full requirements of the OLCAO package are as follow:
 ###### Python and Python libraries
 
 * Python (version 3)
-* Dependencies:
-  - sympy
-  - numpy
-  - scipy
-  - pandas
-  - vedo
-  - matplotlib
-  - veusz (optional)
-  - perl-app-cpanminus (optional)
+* sympy
+* numpy
+* scipy
+* pandas
+* vedo
+* matplotlib
+* veusz (optional)
+* perl-app-cpanminus (optional)
 
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
