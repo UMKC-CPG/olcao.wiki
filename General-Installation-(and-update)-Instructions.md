@@ -19,31 +19,23 @@ The full requirements of the OLCAO package are as follow:
 
 * Python (version 3)
 * Dependencies:
-  - python
-  - sympy
-  - ca-certificates
-  - openssl
-  - numpy
-  - scipy
-  - vedo
-  - matplotlib
-  - veusz
-  - certifi
-  - atomman
-  - gfortran
-  - perl
-  - perl-app-cpanminus
-  - pyarrow
+ - sympy
+ - numpy
+ - scipy
+ - pandas
+ - vedo
+ - matplotlib
+ - veusz (optional)
+ - perl-app-cpanminus (optional)
 
 
-For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This will store the compiled Inline C code. If you don't create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a lot of .Inline directories, one for each job you run and they would all contain exactly the same thing.
+For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
 ###### Other requirements:
 
 * Linear algebra libraries (liblapack and libblas, mkl, atlas, etc.)
 * HDF5 (including Fortran interface and deflate filter)
 * zlib library
-* gnuplot
 
 If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide). Note that if you get an error of the type "file system does not support file locking", then you can set the following environment variable to (hopefully) fix the issue: `export HDF5_USE_FILE_LOCKING=FALSE`.
 
