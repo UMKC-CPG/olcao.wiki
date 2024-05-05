@@ -1,11 +1,11 @@
 #### Requirements
 
-The full requirements of the OLCAO package are as follow:
+The full requirements of the OLCAO package are as follows:
 
 ###### Compilers and build environment:
  
 * A C compiler
-* A Fortran compiler capable of compiling Fortran 90/95.
+* A Fortran compiler capable of compiling Fortran 90/95 (e.g., gfortran or ifort).
 * The cmake (version >= 3.1.0) and GNU make programs.
     * The cmake executable may just be `cmake` but it might be `cmake3` depending on your machine.
 
@@ -29,11 +29,20 @@ The full requirements of the OLCAO package are as follow:
 
 ###### Other requirements:
 
-* Linear algebra libraries (liblapack and libblas, mkl, atlas, etc.)
-* HDF5 (including Fortran interface and deflate filter)
-* zlib library
+* Linear algebra libraries (lapack and blas, mkl, atlas, etc.)
+* HDF5 (including the Fortran interface and deflate filter)
 
-The installation process can be eased by using conda (or mamba) or by asking your system administrator to do the install for you. The installation process is best understood as a two-step process: (1) Create the environment to make installing and running OLCAO easy; (2) Install and then test OLCAO. Creating the environment
+The installation process can be eased by using conda (or mamba) or by asking your system administrator to do the install for you. The installation process is best understood as a two-step process: (1) Create the environment to make installing and running OLCAO easy; (2) Install and then test OLCAO. The environment can be created in a few different ways depending on how you want to use it: (1) compiled system-wide; (2) $HOME only; (3) compiled for a research group; and (4) group environment but compiled by each user in their own $HOME.
+
+### Compiled system-wide:
+
+### Everything in $HOME:
+
+### Compiled for a group:
+
+### Group environment but compiled individually:
+
+everything in your $HOME directory; (2) a shared "group" directory for your 
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
