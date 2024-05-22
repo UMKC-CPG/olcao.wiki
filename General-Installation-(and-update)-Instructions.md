@@ -62,8 +62,7 @@ channels:
   - conda-forge
   - defaults
 
-`
-envs_dirs:
+`envs_dirs:`
   - /your/group/shared/directory/mamba/envs
 pkgs_dirs:
   - /your/group/shared/directory/mamba/pkgs
