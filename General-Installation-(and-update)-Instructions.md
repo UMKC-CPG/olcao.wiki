@@ -67,12 +67,13 @@ channels:
   - defaults
 ```
 
-Then, create an OLCAO conda environment: `conda env create /your/group/shared/directory/olcao`
+Then, create an OLCAO conda environment with the command: `conda env create /your/group/shared/directory/olcao`
 
-The `.conda/environments.txt` file should look like: `/your/group/shared/directory/envs/olcao`
+The `.conda/environments.txt` file should contain one line: `/your/group/shared/directory/envs/olcao`
 
+Now, use conda to install the above listed python packages. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
 
- with the above listed packages installed. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
+An example of this installation method is given explicitly in the machine specific instructions wiki page for the University of Missouri Hellbender system.
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
