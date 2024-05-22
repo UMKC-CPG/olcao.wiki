@@ -53,6 +53,7 @@ In this case, the idea is to have a conda environment set up that contains all o
 #### Use conda (or mamba) to create an environment:
 
 The $HOME/.condarc file should look like:
+```
 envs_dirs:
   - /your/group/shared/directory/mamba/envs
 pkgs_dirs:
@@ -61,16 +62,7 @@ auto_activate_base: false
 channels:
   - conda-forge
   - defaults
-
-`envs_dirs:`
-  - /your/group/shared/directory/mamba/envs
-pkgs_dirs:
-  - /your/group/shared/directory/mamba/pkgs
-auto_activate_base: false
-channels:
-  - conda-forge
-  - defaults
-`
+```
 
  with the above listed packages installed. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
 
