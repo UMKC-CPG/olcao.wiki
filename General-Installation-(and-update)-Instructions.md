@@ -50,7 +50,10 @@ This documentation will be added in the future.
 
 In this case, the idea is to have a conda environment set up that contains all of the libraries and tools needed to compile and run the OLCAO package, but the source code for OLCAO is stored in the $HOME directory of each individual user so that they can each modify and compile their own version.
 
-#### Use conda (or mamba) to create an environment:
+#### Use conda to create an environment:
+
+Initialize conda:
+`conda init bash`
 
 The $HOME/.condarc file should look like:
 ```
