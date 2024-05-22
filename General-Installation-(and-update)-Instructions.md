@@ -46,11 +46,34 @@ This documentation will be added in the future.
 
 This documentation will be added in the future.
 
-### Group _environment_ but compiled individually:
+### Group _environment_ but compiled individually (in $HOME):
 
 In this case, the idea is to have a conda environment set up that contains all of the libraries and tools needed to compile and run the OLCAO package, but the source code for OLCAO is stored in the $HOME directory of each individual user so that they can each modify and compile their own version.
 
+#### Use conda (or mamba) to create an environment:
 
+The $HOME/.condarc file should look like:
+envs_dirs:
+  - /your/group/shared/directory/mamba/envs
+pkgs_dirs:
+  - /your/group/shared/directory/mamba/pkgs
+auto_activate_base: false
+channels:
+  - conda-forge
+  - defaults
+
+`
+envs_dirs:
+  - /your/group/shared/directory/mamba/envs
+pkgs_dirs:
+  - /your/group/shared/directory/mamba/pkgs
+auto_activate_base: false
+channels:
+  - conda-forge
+  - defaults
+`
+
+ with the above listed packages installed. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
