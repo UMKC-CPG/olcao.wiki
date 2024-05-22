@@ -55,17 +55,22 @@ In this case, the idea is to have a conda environment set up that contains all o
 Initialize conda:
 `conda init bash`
 
-The $HOME/.condarc file should look like:
+The `$HOME/.condarc` file should look like:
 ```
 envs_dirs:
-  - /your/group/shared/directory/mamba/envs
+  - /your/group/shared/directory/olcao/envs
 pkgs_dirs:
-  - /your/group/shared/directory/mamba/pkgs
+  - /your/group/shared/directory/olcao/pkgs
 auto_activate_base: false
 channels:
   - conda-forge
   - defaults
 ```
+
+Then, create an OLCAO conda environment: `conda env create /your/group/shared/directory/olcao`
+
+The `.conda/environments.txt` file should look like: `/your/group/shared/directory/envs/olcao`
+
 
  with the above listed packages installed. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
 
