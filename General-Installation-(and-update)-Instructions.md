@@ -34,15 +34,23 @@ The full requirements of the OLCAO package are as follows:
 
 The installation process can be eased by using conda (or mamba) or by asking your system administrator to do the install for you. The installation process is best understood as a two-step process: (1) Create the environment to make installing and running OLCAO easy; (2) Install and then test OLCAO. The environment can be created in a few different ways depending on how you want to use it: (1) compiled system-wide; (2) $HOME only; (3) compiled for a research group; and (4) group environment but compiled by each user in their own $HOME.
 
-### Compiled system-wide:
+### Compiled system-wide (in /usr/):
 
-### Everything in $HOME:
+This documentation will be added in the future.
 
-### Compiled for a group:
+### Compiled for a single user (in $HOME):
 
-### Group environment but compiled individually:
+This documentation will be added in the future.
 
-everything in your $HOME directory; (2) a shared "group" directory for your 
+### Compiled for a group (in e.g., /group/my-lab):
+
+This documentation will be added in the future.
+
+### Group _environment_ but compiled individually:
+
+In this case, the idea is to have a conda environment set up that contains all of the libraries and tools needed to compile and run the OLCAO package, but the source code for OLCAO is stored in the $HOME directory of each individual user so that they can each modify and compile their own version.
+
+
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
