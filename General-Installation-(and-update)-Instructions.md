@@ -61,6 +61,8 @@ If everything is set up correctly, this should be as simple as:
   * `make install`
   * `unpackOLCAODB`
 
+This is the basic outline of what you need to do to install the OLCAO package. See the above scenarios and machine specific instructions for more details. Happy computing!
+
 ### Testing the Install
 
 * If all of the scripts were installed correctly, then the last step of running `unpackOLCAODB` should spend a bit of time (5-15 seconds or so) and then return with no errors or other output.
@@ -71,7 +73,8 @@ If everything is set up correctly, this should be as simple as:
 
 If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple if you are not doing any development yourself. Do the following steps:
 
-  * Make sure that your remote directory is the UMKC-CPG repository (this github repository) by typing `git remote -v` in your olcao root directory ($OLCAO_DIR). This should show something like `origin git@github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add olcao github.com/UMKC-CPG/olcao.git`.
+  * Change to your OLCAO root directory with `cd $OLCAO_DIR`.
+  * Make sure that your remote directory is the UMKC-CPG repository (this github repository) by typing `git remote -v` after you . This should show something like `origin git@github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add olcao github.com/UMKC-CPG/olcao.git`.
   * An assumption is that you are updating your local master branch which you can get to with `git checkout master`.
   * If you know for certain that you want to merge the github version into your current branch you can use `git pull`. Proceed to the last step.
   * If you just want to see the changes you can use `git fetch origin`. This should show you all the changes (if any).
@@ -133,8 +136,3 @@ Now that you have a local copy of OLCAO and you have set up an OLCAO friendly en
     * Not finding the necessary libraries because the CMakeLists.txt file is not giving the correct information.
     * Not compiling with `h5fc` and instead directly using `gfortran` or `ifort` _etc._ by accident.
 
-This should be all the things you need to install the OLCAO package. Happy computing!
-
-
-
-You are now up to date!
