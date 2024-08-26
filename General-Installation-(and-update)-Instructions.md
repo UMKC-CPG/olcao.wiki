@@ -1,6 +1,3 @@
-### Requirements
-
-
 ### Compiled system-wide (in /usr/):
 
 This documentation will be added in the future.
