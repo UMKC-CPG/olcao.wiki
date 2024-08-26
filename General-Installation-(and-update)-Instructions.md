@@ -1,3 +1,12 @@
+### Basic Methods
+
+Four basic methods for installing OLCAO have been considered:
+
+  * [Compile and install OLCAO for system wide use](https://github.com/UMKC-CPG/olcao/wiki/System-Wide-Installation) (e.g., in /usr or /opt). The idea in this case is that a user would set up a small number of changes to their local environment and would then run `module load olcao` to be able to run OLCAO jobs with control over default settings.
+  * [Compile for a group](https://github.com/UMKC-CPG/olcao/wiki/Group-Installation) (in e.g., /group/my-lab). This scenario may be appropriate when the administrators prefer to not perform a system-wide install, but where the main user (e.g., a course professor or group PI) would like for their students to all be able to run OLCAO with ease.
+  * [Compile and install OLCAO for a single user](https://github.com/UMKC-CPG/olcao/wiki/Single-User-Installation) (e.g., in $HOME). The idea here is that the user may choose to use some system provided tools (e.g., a Fortran compiler and python3), but would install all of the other OLCAO specific parts themselves in their own $HOME directory sandbox.
+  * [Blend the previous two options.](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation) I.e., compile and install OLCAO for a single user but do so within an environment that is intended for a group to share. This way, a shared environment can be set up by a single PI and then used by multiple group members to individually compile (and develop) OLCAO.
+
 ### Compiled system-wide (in /usr/):
 
 This documentation will be added in the future.
