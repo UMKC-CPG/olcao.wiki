@@ -7,46 +7,19 @@ Four basic methods for installing OLCAO have been considered:
   * [Compile and install OLCAO for a single user](https://github.com/UMKC-CPG/olcao/wiki/Single-User-Installation) (e.g., in $HOME). The idea here is that the user may choose to use some system provided tools (e.g., a Fortran compiler and python3), but would install all of the other OLCAO specific parts themselves in their own $HOME directory sandbox.
   * [Blend the previous two options.](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation) I.e., compile and install OLCAO for a single user but do so within an environment that is intended for a group to share. This way, a shared environment can be set up by a single PI and then used by multiple group members to individually compile (and develop) OLCAO.
 
-### Compiled system-wide (in /usr/):
+The link for each of the above methods will describe how to set up the environment and compile OLCAO for use in that particular scenario. However, it is worth keeping in mind that each of those scenarios is a special case of a general installation principle. Similarly, [some scenarios have been applied to a few specific machines](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions) that are relevant to the OLCAO developers' [research group](https://info.umkc.edu/cpg/).
 
-This documentation will be added in the future.
+Generally, installation requires:
+  * Setting up compilers (Fortran, C, and an HDF5 wrapper), Perl, and Python.
+  * Cloning OLCAO from github.
+  * Setting up the user's environment.
+  * Compiling OLCAO.
+  * Installing OLCAO.
+  * Testing OLCAO.
 
-### Compiled for a single user (in $HOME):
+### Setting up Compilers
 
-This documentation will be added in the future.
-
-### Compiled for a group (in e.g., /group/my-lab):
-
-This documentation will be added in the future.
-
-### Group _environment_ but compiled individually (in $HOME):
-
-In this case, the idea is to have a conda environment set up that contains all of the libraries and tools needed to compile and run the OLCAO package, but the source code for OLCAO is stored in the $HOME directory of each individual user so that they can each modify and compile their own version.
-
-#### Use conda to create an environment:
-
-Initialize conda:
-`conda init bash`
-
-The `$HOME/.condarc` file should look like:
-```
-envs_dirs:
-  - /your/group/shared/directory/olcao/envs
-pkgs_dirs:
-  - /your/group/shared/directory/olcao/pkgs
-auto_activate_base: false
-channels:
-  - conda-forge
-  - defaults
-```
-
-Then, create an OLCAO conda environment with the command: `conda env create /your/group/shared/directory/olcao`
-
-The `.conda/environments.txt` file should contain one line: `/your/group/shared/directory/envs/olcao`
-
-Now, use conda to install the above listed python packages. You may also need to install pyarrow in case pandas does not include the version necessary to avoid deprecation warnings.
-
-An example of this installation method is given explicitly in the machine specific instructions wiki page for the University of Missouri Hellbender system.
+We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "Deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that you use the  Read through and ensure that it was compiled with Fortran support and which specific compiler it is using
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* "_Inline" directory that will make your project directory look untidy. Thus, you would have a _Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
