@@ -83,7 +83,7 @@ If you have used git to clone the olcao files directly from this repository, the
 
 You are now up to date!
 
-
+### Leftovers Below. Clean-up in progress.
 
   * Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
   * Edit the `.olcao` file with your favorite text editor such as vi, vim, gvim, etc. :) and then check the following environment variable definitions:
