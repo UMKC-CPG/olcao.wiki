@@ -7,7 +7,7 @@ The full requirements of the OLCAO package are as follows:
 * A C compiler
 * A Fortran compiler capable of compiling Fortran 90/95 (e.g., gfortran or ifort).
 * The cmake (version >= 3.1.0) and GNU make programs.
-    * The cmake executable may just be `cmake` but it might be `cmake3` depending on your machine.
+    * The cmake executable may be `cmake` or it may be `cmake3` depending on your machine.
 
 ##### Perl and Perl libraries:
 
@@ -75,7 +75,7 @@ Now, use conda to install the above listed python packages. You may also need to
 
 An example of this installation method is given explicitly in the machine specific instructions wiki page for the University of Missouri Hellbender system.
 
-For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* .Inline directory. Thus, you would have a .Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
+For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* "_Inline" directory that will make your project directory look untidy. Thus, you would have a _Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
 If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide). Note that if you get an error of the type "file system does not support file locking", then you can set the following environment variable to (hopefully) fix the issue: `export HDF5_USE_FILE_LOCKING=FALSE`.
 
