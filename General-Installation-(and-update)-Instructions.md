@@ -19,33 +19,49 @@ Generally, installation requires:
 
 ### Setting up Compilers:
 
-We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "Deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that the compiler that was used to build HDF5 be the same kind that you have on your system. E.g., if HDF5 was built with gfortan, but your system has ifort (or vice-versa), then you will probably have a problem because these two Fortran compilers do not seem to play nice with each other's module files.
+We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install of gfortran and gcc or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that the compiler that was used to build HDF5 be the same kind that you have on your system. E.g., if HDF5 was built with gfortan, but your system has ifort (or vice-versa), then you will probably have a problem because these two Fortran compilers do not seem to play nice with each other's module files.
 
-For Perl, the version does not matter too much as long as it isn't really old. The hard part may be setting up the necessary Perl modules.
+If you don't have HDF5 installed, then you will need to do that either by asking your system administrators to do it, or by using conda, or by doing a self install. In any case, you will need to make sure as above that the "deflate" filter is on and that the Fortran interface is included. See [here](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide) to learn how to install HDF5 yourself in your $HOME.
 
-For Python, use version 3.
+For Perl, the version does not matter too much as long as it isn't really old. The hard part may be setting up the necessary Perl modules. Look in the above scenario links to learn how to install the necessary Perl modules for that scenario.
+
+For Python, use version 3. The Python modules are usually easy to install. Look in the above scenario links to learn how to install the necessary Python modules for that scenario.
 
 ### Cloning OLCAO from github:
 
+After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>` where `<directoryName>` is something like `$HOME/my/olcao/install/dir`.
+
+### Setting up the user's environment:
+
+Regardless of which scenario is used, it is desirable for each user to set up an "OLCAO friendly" environment. Each set of instructions for the above scenarios describes how to do this for their particular case. In general though, the big picture goal is to:
+  * Find the `.olcao` hidden directory in the OLCAO repository. If necessary, copy that directory to your $HOME.
+  * Edit the `.olcao/olcaorc` file with your favorite text editor (e.g., vi, vim, or gvim) and fix the environment variables.
+    - Name the $OLCAO_BRANCH and $OLCAO_DIR according to how you (or your system administrator) installed OLCAO.
+    - Note that the $OLCAO_RC value can be different than the $OLCAO_DIR location.
+  * Edit your `.bashrc` or `.bash_profile` (or other shell initialization file) to:
+    - Ask it to source the `olcaorc` file you just edited.
+    - Include the following aliases:  
+      + `alias cmakedebug='cmake ../.. -DCMAKE_BUILD_TYPE=DEBUG'`  
+      + `alias cmakerelease='cmake ../.. -DCMAKE_BUILD_TYPE=RELEASE'`  
+      + `alias cdrelease='cd $OLCAO_DIR/build/release/'`  
+      + `alias cddebug='cd $OLCAO_DIR/build/debug/'`  
+      + `alias cdsrc='cd $OLCAO_DIR/src/olcao/'`  
+      + `alias cdjobs='cd $OLCAO_DIR/jobs/'`
+      + `alias interactive='srun -p interactive --mem=8G --pty /bin/bash'`
+      + `alias interactive_login='srun -p interactive --mem=20G --pty /bin/bash --login'`
+      + `alias interactive_x11='srun -p interactive --x11=first --mem=20G --pty /bin/bash --login'`
+      + `alias la='ls -latr'`
+      + `alias shist='sacct --starttime $(date -d yesterday +%D-%R) --format=User,JobID,Jobname,partition,state,time,start,end,elapsed,MaxRss,MaxVMSize,nnodes,ncpus,nodelist'`
+
+### Compiling OLCAO
+
+If everything is set up correctly, this should be as simple as:
+  * `cdrelease`
+  * `cmakerelease`
+  * `make install`
 
 
-For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* "_Inline" directory that will make your project directory look untidy. Thus, you would have a _Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
-If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide). Note that if you get an error of the type "file system does not support file locking", then you can set the following environment variable to (hopefully) fix the issue: `export HDF5_USE_FILE_LOCKING=FALSE`.
-
-#### Machine Specific Help
-
-Notes for setting up a good environment for installing OLCAO on a few specific machines can be found [here](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions). Please read this first before continuing to see if your machine is included.
-
-#### Installing OLCAO
-
-###### Cloning from github
-
-After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>`. Alternatively, you could rename the default `olcao` directory to whatever is your preference. For example, you may prefer to put OLCAO into some sub-directory such as $HOME/programs/olcao/.
-
-###### OLCAO Environment
-
-Prior to continuing with the actual install of OLCAO you may find it helpful to set up an "OLCAO friendly" environment first. To do this:
 * Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
 * Edit the `.olcao` file with your favorite text editor such as vi, vim, gvim, etc. :) and then check the following environment variable definitions:
     * The first definition is for the $OLCAO_BRANCH environment variable. Set this variable to be equal to your current working directory (i.e., the place that you cloned the OLCAO repository into).
@@ -70,6 +86,19 @@ Prior to continuing with the actual install of OLCAO you may find it helpful to 
 * As a final act, you are recommended to log out and then log back in to you machine to verify that the `.olcao` file and `.bash_profile` files were properly parsed and that you did not introduce any syntax or other errors.
     * Do things like `echo $FC`, `echo $OLCAO_DIR`, and `echo $OLCAO_TEMP` to make sure that they are correct.
 
+
+For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* "_Inline" directory that will make your project directory look untidy. Thus, you would have a _Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
+
+If your environment does not provide HDF5 with Fortran then you may install it for yourself following [this guide](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide). Note that if you get an error of the type "file system does not support file locking", then you can set the following environment variable to (hopefully) fix the issue: `export HDF5_USE_FILE_LOCKING=FALSE`.
+
+#### Machine Specific Help
+
+Notes for setting up a good environment for installing OLCAO on a few specific machines can be found [here](https://github.com/UMKC-CPG/olcao/wiki/Machine-Specific-Instructions). Please read this first before continuing to see if your machine is included.
+
+#### Installing OLCAO
+
+
+###
 ###### Compiling OLCAO
 
 Now that you have a local copy of OLCAO and you have set up an OLCAO friendly environment, you may install OLCAO as follows:
