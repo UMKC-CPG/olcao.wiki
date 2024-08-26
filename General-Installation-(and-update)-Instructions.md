@@ -13,9 +13,9 @@ Generally, installation requires:
   * Setting up compilers (Fortran, C, and an HDF5 wrapper), Perl, and Python.
   * Cloning OLCAO from github.
   * Setting up the user's environment.
-  * Compiling OLCAO.
-  * Installing OLCAO.
+  * Compiling and Installing OLCAO.
   * Testing OLCAO.
+  * Updating OLCAO.
 
 ### Setting up Compilers:
 
@@ -53,17 +53,39 @@ Regardless of which scenario is used, it is desirable for each user to set up an
       + `alias la='ls -latr'`
       + `alias shist='sacct --starttime $(date -d yesterday +%D-%R) --format=User,JobID,Jobname,partition,state,time,start,end,elapsed,MaxRss,MaxVMSize,nnodes,ncpus,nodelist'`
 
-### Compiling OLCAO
+### Compiling and Installing OLCAO
 
 If everything is set up correctly, this should be as simple as:
   * `cdrelease`
   * `cmakerelease`
   * `make install`
+  * `unpackOLCAODB`
+
+### Testing the Install
+
+* If all of the scripts were installed correctly, then the last step of running `unpackOLCAODB` should spend a bit of time (5-15 seconds or so) and then return with no errors or other output.
+* Go to the check directory `cd $OLCAO_DIR/check` and run the `runCheck` script. If all goes well, you should see a report printed to the screen indicating success of various test calculations. Success in this case means that a calculation you are running now produces output that matches with previously computed data.
+* If things are not working well at this point you should probably contact your system administrator to save yourself time. Consider providing your administrator with your environment `env`, a copy-paste of any errors that were dumped to the screen, the `runtime` file if present, the `intermediate/fort.20` file if present, and the directory where you are doing this work when you ask for help.
+
+### Updating OLCAO
+
+If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple if you are not doing any development yourself. Do the following steps:
+
+  * Make sure that your remote directory is the UMKC-CPG repository (this github repository) by typing `git remote -v` in your olcao root directory ($OLCAO_DIR). This should show something like `origin git@github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add olcao github.com/UMKC-CPG/olcao.git`.
+  * An assumption is that you are updating your local master branch which you can get to with `git checkout master`.
+  * If you know for certain that you want to merge the github version into your current branch you can use `git pull`. Proceed to the last step.
+  * If you just want to see the changes you can use `git fetch origin`. This should show you all the changes (if any).
+  * If you like what you see, then you can then merge the origin/master into your own local master with `git merge master origin/master`.
+  * If there are changes and you wish to install them, go to the "build/release" directory with `cdrelease`, and run `make install`. This will run cmake again if needed and then compile and install.
+
+You are now up to date!
 
 
 
-* Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
-* Edit the `.olcao` file with your favorite text editor such as vi, vim, gvim, etc. :) and then check the following environment variable definitions:
+  * Go into the directory that you just cloned the OLCAO repository into and look for the hidden file `.olcao` via `ls -a`. You will also see a `CMakeLists.txt` file here and the `src` directory.
+  * Edit the `.olcao` file with your favorite text editor such as vi, vim, gvim, etc. :) and then check the following environment variable definitions:
+
+
     * The first definition is for the $OLCAO_BRANCH environment variable. Set this variable to be equal to your current working directory (i.e., the place that you cloned the OLCAO repository into).
     * Make sure that the `$OLCAO_TEMP` variable is pointing to a place where you want your scratch, intermediate, temporary, whatever-you-want-to-call-it data to be stored. On many computers this will be on a special separate partition. This is where largish multi-gigabyte files will be stored.
     * The `$OLCAO_EXE` variable defines how executables should be submitted on your system. For example, you may need to use `srun` or `mpirun` or you can just leave it blank if there are no special run commands needed.
@@ -113,22 +135,6 @@ Now that you have a local copy of OLCAO and you have set up an OLCAO friendly en
 
 This should be all the things you need to install the OLCAO package. Happy computing!
 
-#### Testing the Install
 
-* Run `unpackOLCAODB` from anywhere. If all of the scripts were installed correctly, then this should spend a bit of time (5-15 seconds or so) and then return with no errors or other output.
-* Go to the check directory `cd $OLCAO_DIR/check` and run the `runCheck` script. If all goes well, you should see a report printed to the screen indicating success of various test calculations. Success in this case means that a calculation you are running now produces output that matches with previously computed data.
-* If things are not working well at this point you should probably contact your system administrator to save yourself time. Consider providing your administrator with your environment `env`, a copy-paste of any errors that were dumped to the screen, the `runtime` file if present, the `intermediate/fort.20` file if present, and the directory where you are doing this work when you ask for help.
-
-#### Updating OLCAO
-
-If you have used git to clone the olcao files directly from this repository, the task of keeping your install up to date is very simple if you are not doing any development yourself. Do the following steps:
-
-* Make sure that your remote directory is the UMKC-CPG repository (this repository) by typing `git remote -v` in the olcao directory. This should show something like `origin git@github.com/UMKC-CPG/olcao.git`. If it does not, then you will need to change your remote directory using something like `git remote add olcao github.com/UMKC-CPG/olcao.git`.
-* An assumption is that you are updating your local master branch which you can get to with `git checkout master`.
-* If you know for certain that you want to merge the github version into your current branch you can use `git pull`. Done!
-* If you just want to see the changes you can use `git fetch origin`. This should show you all the changes (if any).
-* If you like what you see, then you can then merge the origin/master into your own local master with `git merge master origin/master`.
-* If there are changes and you wish to install them, go to the "build/release" directory, and `make`.
-* Follow this by `make install`. Usually you should not need to run cmake again, changes will be automatically detected.
 
 You are now up to date!
