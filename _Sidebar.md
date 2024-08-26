@@ -2,6 +2,7 @@
    * [Introduction](https://github.com/UMKC-CPG/olcao/wiki)  
 
 ## Installation:
+   * [Requirements](https://github.com/UMKC-CPG/olcao/wiki/Requirements)
    * [General Install + Update](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions)  
    * [HDF5](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)  
    * [Perl Libraries](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation)  
