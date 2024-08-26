@@ -2,7 +2,7 @@
 
 Installing OLCAO on Hellbender requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Then you will need to edit your `.bash_profile` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
 
-Clone olcao from github into your repository.
+Clone olcao from github into your repository (e.g., `git clone https://github.com/UMKC-CPG/olcao.git`).
 Make sure you can access the CPG share: /cluster/VAST/rulisp-lab/cpg
 In the CPG Share go to the "environments" directory and find all the hidden ".something" files.
 Merge the contents of the hidden with your own home directory files.
