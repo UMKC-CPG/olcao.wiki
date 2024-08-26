@@ -17,9 +17,17 @@ Generally, installation requires:
   * Installing OLCAO.
   * Testing OLCAO.
 
-### Setting up Compilers
+### Setting up Compilers:
 
-We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "Deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that you use the  Read through and ensure that it was compiled with Fortran support and which specific compiler it is using
+We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "Deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that the compiler that was used to build HDF5 be the same kind that you have on your system. E.g., if HDF5 was built with gfortan, but your system has ifort (or vice-versa), then you will probably have a problem because these two Fortran compilers do not seem to play nice with each other's module files.
+
+For Perl, the version does not matter too much as long as it isn't really old. The hard part may be setting up the necessary Perl modules.
+
+For Python, use version 3.
+
+### Cloning OLCAO from github:
+
+
 
 For a quick guide to installing Perl libraries, visit [this page](https://github.com/UMKC-CPG/olcao/wiki/Perl-Library-Installation). Note that when Inline is installed you will probably want to create a directory "$HOME/.Inline" using the command `mkdir $HOME/.Inline`. This directory will hold all of your compiled Inline C code. If you do not create that directory, then every time you use some script from the OLCAO suite it may create a *local* "_Inline" directory that will make your project directory look untidy. Thus, you would have a _Inline directory every single place where you run any OLCAO script, and they would all contain exactly the same thing.
 
