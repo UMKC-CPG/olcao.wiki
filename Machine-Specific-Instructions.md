@@ -1,5 +1,13 @@
 ## Hellbender (University of Missouri - Columbia)
 
+Start by studying the files in the `$CPG_SHARE/environment` directory where $CPG_SHARE is `/cluster/VAST/rulisp-lab/cpg`. Use `ls -la` to show the hidden files and directories. You should copy the directories and their contents to your $HOME directory. Similarly, study the hidden "dot" files and either directly copy them or edit the original files in your $HOME so that the effectively match the contents of the files given here.
+
+You should already be able to run `conda activate olcao`. Then, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works (follow guidance in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation)).
+
+Then, install OLCAO following the same instructions as in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation).
+
+## Left Overs Below Here. Clean-up in progress.
+
 Installing OLCAO on Hellbender requires that you compile your own version of HDF5 (for the moment, hopefully this will be rectified soon). Then you will need to edit your `.bash_profile` file so that it contains the following along with whatever else you have in it in a non-conflicting way:
 
 Clone olcao from github into your repository (e.g., `git clone https://github.com/UMKC-CPG/olcao.git`).
