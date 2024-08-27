@@ -17,6 +17,8 @@ Generally, installation requires:
   * Testing OLCAO.
   * Updating OLCAO.
 
+What follows are some generic instructions that provide some detail to the above bullet points. However, if you want to follow the specific scenarios or use machine specific instructions, then you should go to them directly. Read the following only to get a big picture idea of the root of each scenario.
+
 ### Setting up Compilers:
 
 We will assume that you have access to a Fortran and C compiler. Perhaps you are using a system wide install of gfortran and gcc or you have installed a compiler using conda. Regardless, you need to make sure that you have HDF5 correctly wrapping your desired compiler. Use `h5fc -showconfig` to see the HDF5 configuration. In the output, look to ensure that a "deflate" filter was turned on. Then, identify which compilers (Fortran and C) were used to compile HDF5. It is vital that the compiler that was used to build HDF5 be the same kind that you have on your system. E.g., if HDF5 was built with gfortan, but your system has ifort (or vice-versa), then you will probably have a problem because these two Fortran compilers do not seem to play nice with each other's module files.
