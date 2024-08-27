@@ -4,10 +4,18 @@ Start by studying the files in the `/cluster/VAST/rulisp-lab/cpg/environment` di
 
   * You will not likely need to make any changes to the `.bash_profile` file.
   * You will not likely need to make any changes to the `.bashrc` file.
+  * You will not likely need to make any changes to the `.condarc` file.
+  * In the `.vimrc` file near line 31 you will probably want to eventually change the list of syntastic Fortran include directories to match your own OLCAO installation directory.
 
-where $CPG_SHARE is `/cluster/VAST/rulisp-lab/cpg` 
+Once you have copied the files, log out and then log back in to make Hellbender read those environment initialization files.
 
-You should already be able to run `conda activate olcao`. Then, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works (follow guidance in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation)).
+Take note that now:
+  * You should have access to the olcao conda environment with `conda activate olcao`. That should provide hdf5, gfortran, and all the other Perl and Python tools and libraries needed for working with OLCAO.
+  * Your vim environment should be "nice" now.
+  * You should have a bunch of command aliases as defined in `.bashrc`. Please read them and familiarize yourself with them to make your life easier.
+  * You should have a bunch of environment variables defined in `.bashrc`. Please read them and familiarize yourself with them to make your life easier.
+
+Now, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works (follow guidance in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation)).
 
 Then, install OLCAO following the same instructions as in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation).
 
