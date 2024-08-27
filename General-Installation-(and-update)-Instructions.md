@@ -57,11 +57,25 @@ Regardless of which scenario is used, it is desirable for each user to set up an
 
 ### Compiling and Installing OLCAO
 
-If everything is set up correctly, this should be as simple as:
-  * `cdrelease`
-  * `cmakerelease`
-  * `make install`
-  * `unpackOLCAODB`
+The first time you compile OLCAO:
+  * You need to make a compilation directory first:
+    - `cd $OLCAO_DIR`
+    - `mkdir build`
+    - `cd build`
+    - `mkdir release`
+    - `cd release`
+  * Then run cmake, compile/install, and unpack OLCAO databases:
+    - `make install`
+    - `unpackOLCAODB`
+    - `cmakerelease`
+
+Later, if you are just editing existing files/scripts:
+  * Go to the compile directory.
+    - `cdrelease`
+  * Compile and install
+    - `make install`
+
+Obviously, if you do more than just edit existing scripts and source files, then you will need to re-run cmake and may need to reinstall the OLCAO databases.
 
 This is the basic outline of what you need to do to install the OLCAO package. See the above scenarios and machine specific instructions for more details. Happy computing!
 
