@@ -15,9 +15,9 @@ Take note that now:
   * You should have a bunch of command aliases as defined in `.bashrc`. Please read them and familiarize yourself with them to make your life easier.
   * You should have a bunch of environment variables defined in `.bashrc`. Please read them and familiarize yourself with them to make your life easier.
 
-Now, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works (follow guidance in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation)).
+Now, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works by running the command `perl -e 'use Math::MatrixReal;'` or `perl -e 'use Inline::C;'` to verify. If the modules load correctly, then you will get no errors.
 
-Then, install OLCAO following the same instructions as in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation).
+Then, install OLCAO following the same instructions as in the [general instructions page](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions), starting with the section on "Cloning OLCAO from github".
 
 ## Left Overs Below Here. Clean-up in progress.
 
