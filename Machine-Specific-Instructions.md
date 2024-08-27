@@ -26,6 +26,7 @@ dependencies:
   - certifi
   - atomman
   - gfortran
+  - hdf5
   - perl
   - perl-app-cpanminus
 prefix: /cluster/VAST/rulisp-lab/cpg/mamba/envs/olcao
