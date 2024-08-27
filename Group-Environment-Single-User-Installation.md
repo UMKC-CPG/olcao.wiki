@@ -54,3 +54,13 @@ You can check that the modules are installed correctly by looking for them in th
 After installing Inline::C you will want to make a special `.Inline` directory in your $HOME so that the C programs that are compiled are stored there. If you don't do that, then every new directory where you run any program that uses the Inline code (basically any OLCAO script) will get an annoying `_Inline` directory inside it. In other words, if you do this: `cd $HOME; mkdir .Inline`, then you will have one `.Inline` directory that is used by any script you run in your account. Otherwise, you will find `_Inline` directories all over the place.
 
 An interesting note is that you may run into an odd error when attempting to install Perl and the necessary modules. I learned that some file systems will not permit filenames with a colon ":" in them. If this happens to you, then you need to talk to your system administrator to have them fix the issue. The error may appear when the manual pages for Perl and its modules are installed because those files have a ":" in them. The error I saw using mamba was `critical libmamba Can't create 'man/man3/Parse::CPAN::Meta.3'` and the error I saw using conda was `InvalidArchiveError("Error with archive /cluster/VAST/rulisp-lab/cpg/mamba/pkgs/perl-5.32.1-7_hd590300_perl5.conda.  You probably need to delete and re-download or re-create this file.  Message was:\n\nfailed with error: [Errno 22] Invalid argument: '/cluster/VAST/rulisp-lab/cpg/mamba/pkgs/perl-5.32.1-7_hd590300_perl5/man/man3/Parse::CPAN::Meta.3'")`.
+
+#### Compile and install OLCAO
+
+At this point, you can use the instructions given in the [general instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions) page to proceed. Specifically:
+
+  * Cloning OLCAO from github.
+  * Setting up the user's environment.
+  * Compiling and Installing OLCAO.
+  * Testing OLCAO.
+  * Updating OLCAO.
