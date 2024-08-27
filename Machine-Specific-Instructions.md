@@ -1,6 +1,11 @@
 ## Hellbender (University of Missouri - Columbia)
 
-Start by studying the files in the `$CPG_SHARE/environment` directory where $CPG_SHARE is `/cluster/VAST/rulisp-lab/cpg`. Use `ls -la` to show the hidden files and directories. You should copy the _directories_ and their contents to your $HOME directory. Similarly, study the hidden "dot" files and either directly copy them or edit the original files in your $HOME so that the effectively match the contents of the files given here.
+Start by studying the files in the `/cluster/VAST/rulisp-lab/cpg/environment` directory. Use `ls -la` to show the hidden files and directories. You should copy the _directories_ and their contents to your $HOME directory. (Use, for example, `cp -r /cluster/VAST/rulisp-lab/cpg/environment/bin .`. Similarly, study the hidden "dot" files and either directly copy them to your $HOME or edit the original files in your $HOME so that they effectively match the contents of the files given in `/cluster/VAST/rulisp-lab/cpg/environment`.
+
+  * You will not likely need to make any changes to the `.bash_profile` file.
+  * You will not likely need to make any changes to the `.bashrc` file.
+
+where $CPG_SHARE is `/cluster/VAST/rulisp-lab/cpg` 
 
 You should already be able to run `conda activate olcao`. Then, verify that hdf5 works (use `h5fc -showconfig` and compare to the [HDF5 wiki page](https://github.com/UMKC-CPG/olcao/wiki/HDF5-Installation-Guide)). Then, verify that Perl works (follow guidance in the [group environment page](https://github.com/UMKC-CPG/olcao/wiki/Group-Environment-Single-User-Installation)).
 
