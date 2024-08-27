@@ -31,7 +31,7 @@ For Python, use version 3. The Python modules are usually easy to install. Look 
 
 ### Cloning OLCAO from github:
 
-After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>` where `<directoryName>` is something like `$HOME/my/olcao/install/dir`.
+After all the dependencies above have been installed, we can now install the OLCAO package itself. First, you must grab a copy of OLCAO. The recommended way to do this is through `git`, by cloning the package on github `git clone https://github.com/UMKC-CPG/olcao.git` in your home directory. This will create an `olcao` directory for you. If you wish to clone to a directory with a different name, you may do `git clone https://github.com/UMKC-CPG/olcao.git <directoryName>` where `<directoryName>` is something like `$HOME/my/olcao/install/dir`, (often just `$HOME/olcao`).
 
 ### Setting up the user's environment:
 
