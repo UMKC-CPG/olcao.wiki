@@ -65,9 +65,9 @@ The first time you compile OLCAO:
     - `mkdir release`
     - `cd release`
   * Then run cmake, compile/install, and unpack OLCAO databases:
+    - `cmakerelease`
     - `make install`
     - `unpackOLCAODB`
-    - `cmakerelease`
 
 Later, if you are just editing existing files/scripts:
   * Go to the compile directory.
