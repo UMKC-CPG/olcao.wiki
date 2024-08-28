@@ -13,7 +13,7 @@
 * Make and enter directories for your calculations: `mkdir -p jobs/tutorial/diamond`, `cd jobs/tutorial/diamond`.
 
 ### Make an "olcao.skl" skeleton file:
-Copy the following (built by hand from information found at the www.crystallography.net Open Crystallography Database(OCD)) into a new olcao.skl file. E.g., use: `cat > olcao.skl` and paste.
+Copy the following (built by hand from information found at the www.crystallography.net Open Crystallography Database(OCD)) into a new olcao.skl file. E.g., use: `cat > olcao.skl` and paste followed by ctrl-d on an empty line to end input. You can also create this file with vim or by making it somewhere else and copying it to this computer.
 
     title
     'Wyckoff, R. W. G.'
