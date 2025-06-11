@@ -10,8 +10,8 @@ The full requirements of the OLCAO package are as follows:
 ##### Perl and Perl libraries:
 
 * Perl (version 5.8.8 or later)
-* Inline::C
-* Math::MatrixReal
+* Not needed anymore: Inline::C
+* Not needed anymore: Math::MatrixReal
 
 ##### Python and Python libraries
 
