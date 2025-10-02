@@ -16,7 +16,7 @@
 Copy the following (built by hand from information found at the www.crystallography.net Open Crystallography Database(OCD)) into a new olcao.skl file. E.g., use: `cat > olcao.skl` and paste followed by ctrl-d on an empty line to end input. You can also create this file with vim or by making it somewhere else and copying it to this computer.
 
     title
-> 'Wyckoff, R. W. G.'
+    'Wyckoff, R. W. G.'
 > _publ_section_title
 >  Second edition. Interscience Publishers, New York, New York
 >  Note: ZnS structure, sphalerite structure
