@@ -6,34 +6,35 @@
 
 ***
 
-## Hello World example: Diamond
+## Hello World example: Cubic Boron Nitride
 ### Set up the environment
 * Confirm that you followed the [previously given installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions) and have set up the environment variables as instructed there.
 * Go to the OLCAO directory: `cd $OLCAO_DIR`.
-* Make and enter directories for your calculations: `mkdir -p jobs/tutorial/diamond`, `cd jobs/tutorial/diamond`.
+* Make and enter directories for your calculations: `mkdir -p jobs/tutorial/bn/cubic`, `cd jobs/tutorial/bn/cubic`.
 
 ### Make an "olcao.skl" skeleton file:
 Copy the following (built by hand from information found at the www.crystallography.net Open Crystallography Database(OCD)) into a new olcao.skl file. E.g., use: `cat > olcao.skl` and paste followed by ctrl-d on an empty line to end input. You can also create this file with vim or by making it somewhere else and copying it to this computer.
 
     title
-    'Wyckoff, R. W. G.'
-    _publ_section_title
-    ;
-     Second edition. Interscience Publishers, New York, New York
-    ;
-    _journal_name_full               'Crystal Structures'
-    _journal_page_first              7
-    _journal_page_last               83
-    _journal_volume                  1
-    _journal_year                    1963
-    end
-    cell
-    3.56679 3.56679 3.56679 90.0 90.0 90.0
-    fract 1
-    C 0.00000 0.00000 0.00000
-    space 227_a
-    supercell 1 1 1
-    full
+> 'Wyckoff, R. W. G.'
+> _publ_section_title
+>  Second edition. Interscience Publishers, New York, New York
+>  Note: ZnS structure, sphalerite structure
+> _journal_name_full               'Crystal Structures'
+> _journal_page_first              85
+> _journal_page_last               237
+> _journal_volume                  1
+> _journal_year                    1963
+> end
+> cell
+> 3.615 3.615 3.615 90.0 90.0 90.0
+> fract 2
+> B 0.00000000 0.00000000 0.00000000
+> N 0.25000000 0.25000000 0.25000000
+> space 216
+> supercell 1 1 1
+> full
+
 
 Most parts are self-explanatory. One tricky part is that the space group name must match a name in the OLCAO space group data base. The database can be found in `$OLCAO_DIR/share/spaceDB`. There, you will find space groups listed two different ways. The actual space group data file has a special ASCII name (with a letter-based differentiation based on the choice of origin, e.g., Pnnn_a vs. Pnnn_b). Each ASCII named space group also has a space group number link pointing to it. I.e., 48_a points to Pnnn_a and 48_b points to Pnnn_b. Space group information was obtained from the [Hypertext Book of Crystallographic Space Group Diagrams and Tables](http://img.chem.ucl.ac.uk/sgp/mainmenu.htm).
 
