@@ -1,12 +1,12 @@
 ## Outline of a Typical OLCAO Calculation
 1. Make an "olcao.skl" skeleton file by hand or by using a conversion script.
 1. Run the "makeinput" script to produce the full set of OLCAO input files.
-1. Run the "olcao" script with any of a number of options to perform specific calculations.
+1. Run the "uolcao" script with any of a number of options to perform specific calculations.
 1. Use post-processing scripts to prepare the output for easy plotting in your favorite tool.
 
 ***
 
-## Hello World example
+## Hello World example: Diamond
 ### Set up the environment
 * Confirm that you followed the [previously given installation instructions](https://github.com/UMKC-CPG/olcao/wiki/General-Installation-(and-update)-Instructions) and have set up the environment variables as instructed there.
 * Go to the OLCAO directory: `cd $OLCAO_DIR`.
@@ -57,5 +57,12 @@ Ideally, the script should print a few lines reporting its progress through diff
 * inputs/structure.dat: The lattice vectors and atomic (and potential) coordinates in atomic units.
 
 ### Run the `uolcao` script. (uolcao = unified olcao)
-After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `uolcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `uolcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `uolcao` command individually and sequentially.
+After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `uolcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `uolcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `uolcao` command individually and sequentially. Let's run each in sequence and review the results:
 
+#### Density of States
+Run `uolcao -dos`.
+After a few seconds the job will finish and the directory contents will have changed substantially. You will see a set of files with a "gs_" prefix, there will be an "intermediate" link, some of the files that were in "inputs/" will have been copied to your project directory, etc. Let's consider all the changes.
+
+* If you `cat command`, you will see a record of the commands given so far.
+* If you `cat runtime`, you will see a record of the calculation. Let's break that down line by line:
+** The first line says "gs_pscf+dos-fb-fb----spin=1----". 
