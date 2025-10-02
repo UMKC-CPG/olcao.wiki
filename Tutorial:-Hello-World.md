@@ -35,7 +35,7 @@ Copy the following (built by hand from information found at the www.crystallogra
     supercell 1 1 1
     full
 
-Most parts are self-explanatory. One tricky parts is that the space group name must match a name in the OLCAO space group data base that can be found in `$OLCAO_DIR/share/spaceDB`. There, you will find space groups listed by special ASCII name and number (with letter-based differentiation based on the choice of origin). Space group information was obtained from the [Hypertext Book of Crystallographic Space Group Diagrams and Tables](http://img.chem.ucl.ac.uk/sgp/mainmenu.htm).
+Most parts are self-explanatory. One tricky part is that the space group name must match a name in the OLCAO space group data base. The database can be found in `$OLCAO_DIR/share/spaceDB`. There, you will find space groups listed two different ways. The actual space group data file has a special ASCII name (with a letter-based differentiation based on the choice of origin, e.g., Pnnn_a vs. Pnnn_b). Each ASCII named space group also has a space group number link pointing to it. I.e., 48_a points to Pnnn_a and 48_b points to Pnnn_b. Space group information was obtained from the [Hypertext Book of Crystallographic Space Group Diagrams and Tables](http://img.chem.ucl.ac.uk/sgp/mainmenu.htm).
 
 Other information about the format of the olcao.skl file can be found in the `StructureControl.pl` Perl library script. Specifically, the readOLCAOSkl subroutine has some extensive documentation about the contents of the `olcao.skl` file.
 
