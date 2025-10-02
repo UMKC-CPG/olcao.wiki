@@ -42,7 +42,20 @@ Other information about the format of the olcao.skl file can be found in the `St
 ### Run the `makeinput` script.
 After preparing the `olcao.skl` file, you need to run the `makeinput` script to convert the skeleton file into a complete set of OLCAO input files. Almost all scripts in the OLCAO suite include a `-help` option that will print out information about how to use the script. So, `makeinput -help` will explain how to use the `makeinput` script. For our Hello World purposes we will just directly run the script with `makeinput -kp 10 10 10` to request a 10x10x10 Monkhorst-Pack k-point mesh for both the self-consistent field (SCF) and post-SCF parts of the calculation.
 
-Ideally, the script should print a few lines reporting its progress through different stages of the input file-set generation and you should receive no errors. In this case a few new files and an `inputs/` directory with additional files should have been created.
+Ideally, the script should print a few lines reporting its progress through different stages of the input file-set generation and you should receive no errors. In this case a few new files and an `inputs/` directory with additional files should have been created. Specifically:
 
-### Run the `olcao` script.
-After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `olcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `olcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `olcao` command individually and sequentially.
+* command: The file where scripts record the fact that they were executed and with what parameters.
+* slurm: Can be used (with minor tweaking) to submit calculations to compute nodes on your HPC.
+* summary: Summarizes key information about the system you just created an input file for.
+* inputs/datSkl.map: A mapping between the order of atoms in the skeleton file and the structure.dat file.
+* inputs/kp-scf.dat: Contains the k-points that will be used for the SCF calculation.
+* inputs/kp-pscf.dat: Contains the k-points that will be used for any post-SCF analysis calculations that you run.
+* inputs/memory: A rough estimate of the memory requirements of various calculations.
+* inputs/olcao.cart-mi: A new skeleton file that lists all atoms (space group 1) with Cartesian coordinates.
+* inputs/olcao.fract-mi: A new skeleton file that lists all atoms (space group 1) with fractional coordinates.
+* inputs/scfV.dat: The initial guess for the potential function. (Combination of isolated atom potentials.)
+* inputs/structure.dat: The lattice vectors and atomic (and potential) coordinates in atomic units.
+
+### Run the `uolcao` script. (uolcao = unified olcao)
+After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `uolcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `uolcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `uolcao` command individually and sequentially.
+
