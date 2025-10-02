@@ -52,6 +52,7 @@ Ideally, the script should print a few lines reporting its progress through diff
 * inputs/kp-pscf.dat: Contains the k-points that will be used for any post-SCF analysis calculations that you run.
 * inputs/memory: A rough estimate of the memory requirements of various calculations.
 * inputs/olcao.cart-mi: A new skeleton file that lists all atoms (space group 1) with Cartesian coordinates.
+* inputs/olcao.dat: The primary input file for an OLCAO calculation. Details discussed elsewhere in the future.
 * inputs/olcao.fract-mi: A new skeleton file that lists all atoms (space group 1) with fractional coordinates.
 * inputs/scfV.dat: The initial guess for the potential function. (Combination of isolated atom potentials.)
 * inputs/structure.dat: The lattice vectors and atomic (and potential) coordinates in atomic units.
@@ -63,6 +64,27 @@ After preparing the full OLCAO input file-set with the `makeinput` script, you a
 Run `uolcao -dos`.
 After a few seconds the job will finish and the directory contents will have changed substantially. You will see a set of files with a "gs_" prefix, there will be an "intermediate" link, some of the files that were in "inputs/" will have been copied to your project directory, etc. Let's consider all the changes.
 
+* You should note that some files were copied out of the `inputs/` directory, specifically: scfV.dat, structure.dat, olcao.dat, kp-scf.dat, and kp-pscf.dat. The idea is that "pristine" versions of these files are kept in `inputs/` while versions that you can mess with are now in your project directory.
 * If you `cat command`, you will see a record of the commands given so far.
 * If you `cat runtime`, you will see a record of the calculation. Let's break that down line by line:
-  * The first line says "gs_pscf+dos-fb-fb----spin=1----". 
+  * The first line says "gs_pscf+dos-fb-fb----spin=1----". Interpreting the code is not hard after a bit of practice, but there are some subtleties. In t his case, it says that we did a ground state calculation, the density of states was calculated from a post-SCF calculation, that a full basis was used for the SCF calculation that was done prior to the post-SCF, and that a full basis was used for the post-SCF calculation. See the discussion about basis sets for more information about the full basis.
+  * The next line records the start time and date.
+  * The next line records which specific potential file was used as the initial guess for the SCF calculation.
+  * The next group of lines records the amount of real/user/system time that the calculation took.
+  * Then the end date and time are recorded.
+  * The last thing the script does is print that the program sequence completed.
+* You will see a `intermediate` link that, if you `ls -l intermediate` you will see points to a mirror director of your current project directory that has been attached to your personal $OLCAO_TEMP scratch space.
+* Subtle difference, if you `ls -l intermediate/`, you will see the contents of that linked scratch directory.
+  * If you study it and compare that list to the listing from `ls -l` you will note that many of the files are copies, but that the files inside the intermediate directory have a number at the end of their name. The number is the "unit number" that the OLCAO Fortran programs use to access those files.
+  * You will also see some files with "hdf5" as the suffix. These are Hierarchical Data Format version 5 files that contain structured, compressed, binary data inside them. These files contain all the matrices and data structures that were needed for the calculation.
+* If you `cat gs_iter-fb.dat` you will see some key results from the iterative SCF calculation. Specifically:
+  * Each line represents one cycle of the SCF process (V -> Psi -> rho -> V).
+  * The Total Energy is in Hartree.
+  * The Convergence is basically the maximum difference between coefficients of the potential function from one iteration to the next.
+  * The Electron Error is the degree to which a fitting process succeeded. (The charge density in the form of |Psi|^2 = rho is cast (fitted) into the form of a set of atom centered spherical Gaussian functions. This auxiliary form for the charge matches the form of the potential and significantly speeds up the calculation. The fitting process will not exactly reproduce the total charge. This is the error that must be (and is) corrected.
+  * The Occupation Energy is the energy Eigen value of the highest occupied state. Normally, when computing properties, a rigid shift of energy Eigen values is performed that will set the highest occupied state to 0 eV.
+* If you `cat gs_enrg-fb.dat` you will see the contributions to the total energy during each SCF cycle. It is split into kinetic, electrostatic, and exchange-correlation.
+* The `gs_pscf+dos-fb.out` file is the main "reporting" output file of the calculation you ran. It basically repeats the input, reports any implicitly computed data (e.g., volume of the cell from the given lattice parameters, reciprocal lattice, etc.), and then reports progress through the DOS algorithm. If a calculation fails, you may find errors in this file (actually fort.20 inside intermediate).
+* The `gs_dos-fb.t.plot` file contains the total density of states that can be immediately plotted.
+* The `gs_dos-gb.p.raw` file contains the partial density of states that you cannot plot immediately. It must first be processed by calling the "makePDOS" script. See details about that script later.
+* The `gs_dos-fb.loci.plot` file contains the localization index of the states.
