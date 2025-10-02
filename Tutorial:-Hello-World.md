@@ -65,4 +65,4 @@ After a few seconds the job will finish and the directory contents will have cha
 
 * If you `cat command`, you will see a record of the commands given so far.
 * If you `cat runtime`, you will see a record of the calculation. Let's break that down line by line:
-** The first line says "gs_pscf+dos-fb-fb----spin=1----". 
+  ** The first line says "gs_pscf+dos-fb-fb----spin=1----". 
