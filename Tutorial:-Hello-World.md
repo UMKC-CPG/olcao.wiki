@@ -97,4 +97,4 @@ If you want to plot the results that can be immediately plotted (without any pos
 
 Some examples of plotting results with a `.plot` suffix are:
 * `plotgraph.py -i gs_dos-fb.t.plot` to show the total density of states.
-* `plotgraph.py -i gs_dos-fb.loci.plot` -yi 0 -cma 2 -ym 0.1 -cy "'none'" to show the localization index as a set of discrete points with y=0 being the minimum, the y-axis step size multiple being 0.1, the marker type starting with the second member of the curve_marks.dat list in `$OLCAO_DIR/share`, and the curve style type being set to "none".
+* `plotgraph.py -i gs_dos-fb.loci.plot -yi 0 -cma 2 -ym 0.1 -cy "'none'"` to show the localization index as a set of discrete points with y=0 being the minimum, the y-axis step size multiple being 0.1, the marker type starting with the second member of the curve_marks.dat list in `$OLCAO_DIR/share`, the y-axis step size multiple being 0.1, and the curve style type being set to "none".
