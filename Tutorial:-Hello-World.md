@@ -96,5 +96,11 @@ If you want to plot the results that can be immediately plotted (without any pos
 * Another plotting program of your choosing.
 
 Some examples of plotting results with a `.plot` suffix are:
-* `plotgraph.py -i gs_dos-fb.t.plot` to show the total density of states.
-* `plotgraph.py -i gs_dos-fb.loci.plot -yi 0 -cma 2 -ym 0.1 -cy "'none'"` to show the localization index as a set of discrete points with y=0 being the minimum, the y-axis step size multiple being 0.1, the marker type starting with the second member of the curve_marks.dat list in `$OLCAO_DIR/share`, the y-axis step size multiple being 0.1, and the curve style type being set to "none".
+* Using the gnuplot-based `plotgraph` script:
+  * `plotgraph gs_dos-fb.t.plot` to show the total density of states.
+  * `plotgraph -li gs_dos-fb.loci.plot` to show the localization index.
+* Using the pyplot-based `plotgraph.py` script:
+  * `plotgraph.py -i gs_dos-fb.t.plot` to show the total density of states.
+  * `plotgraph.py -i gs_dos-fb.loci.plot -yi 0 -cma 2 -ym 0.1 -cy "'none'"` to show the localization index as a set of discrete points with y=0 being the minimum, the y-axis step size multiple being 0.1, the marker type starting with the second member of the curve_marks.dat list in `$OLCAO_DIR/share`, the y-axis step size multiple being 0.1, and the curve style type being set to "none".
+
+To plot the `gs_dos-fb.p.raw` partial density of states data, it must first be post-processed by the `makePDOS` script. The first thing to understand about the `gs_dos-fb.p.raw` file is its internal plain-text structure. Feel free to open in a text editor and explore the contents. It contains a short header, followed by a long explicit list of the grid points. After that you will find so-called sequences. Each sequence contains a set of header tags followed by labeled data columns. When the olcao program is executed, a setting in the PDOS_INPUT_DATA stub section of the olcao.dat file will define how the PDOS will be initially decomposed. The, when the makePDOS script is run without any command line arguments, the default behavior will be to create a new PDOS.plot file with one column for each TOTAL column from each sequence. Changing that default behavior requires creation of a control file commonly called, `pdos_control`. Read the `makePDOS -help` output for guidance. If you just want to plot the PDOS data for this tutorial example with default settings, then just run `makePDOS` followed by either `plotgraph -y 2..3 PDOS.plot` or `plotgraph.py -i PDOS.plot -cs 2 -cci 2`.
