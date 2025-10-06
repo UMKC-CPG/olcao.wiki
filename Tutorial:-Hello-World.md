@@ -89,3 +89,4 @@ After a few seconds the job will finish and the directory contents will have cha
 * The `gs_dos-fb.t.plot` file contains the total density of states that can be immediately plotted.
 * The `gs_dos-gb.p.raw` file contains the partial density of states that you cannot plot immediately. It must first be processed by calling the "makePDOS" script. See details about that script later.
 * The `gs_dos-fb.loci.plot` file contains the localization index of the states.
+
