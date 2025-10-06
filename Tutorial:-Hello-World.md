@@ -90,3 +90,11 @@ After a few seconds the job will finish and the directory contents will have cha
 * The `gs_dos-gb.p.raw` file contains the partial density of states that you cannot plot immediately. It must first be processed by calling the "makePDOS" script. See details about that script later.
 * The `gs_dos-fb.loci.plot` file contains the localization index of the states.
 
+If you want to plot the results that can be immediately plotted (without any post-processing) you have a few options.
+* The `plotgraph` script: This is older program. Running it will create a new file called `plotscript` and the immediately run the `gnuplot` program with `plotscript` as the input. The gnuplot program loads quickly and makes a fine, but rough visual. Get help to use it with the `plotgraph -help` command.
+* The `plotgraph.py` script: This is a new, python based, program. Running it will create a new file with the name `mplscript.py` by default. This is a matplotlib python script that is automatically run by `plotgraph.py`. This program take a bit more time to run, but makes higher quality figures. Get help to use it with the `plotgraph.py -h` command.
+* Another plotting program of your choosing.
+
+Some examples of plotting results with a `.plot` suffix are:
+* `plotgraph.py -i gs_dos-fb.t.plot` to show the total density of states.
+* `plotgraph.py -i gs_dos-fb.loci.plot` -yi 0 -cma 2 -ym 0.1 -cy "'none'" to show the localization index as a set of discrete points with y=0 being the minimum, the y-axis step size multiple being 0.1, the marker type starting with the second member of the curve_marks.dat list in `$OLCAO_DIR/share`, and the curve style type being set to "none".
