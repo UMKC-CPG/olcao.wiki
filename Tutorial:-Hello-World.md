@@ -61,7 +61,7 @@ Ideally, the script should print a few lines reporting its progress through diff
 ### Run the `uolcao` script. (uolcao = unified olcao)
 After preparing the full OLCAO input file-set with the `makeinput` script, you are now ready to run some calculations using the `uolcao` script. If you are running on a computer that requires use of a queuing system such as Slurm then you can use the `slurm` file that was probably created as a template for your submission. That `slurm` file will have four `uolcao` script execution commands at the bottom. You can then submit the script with `sbatch slurm` or if your computer does not require use of a queuing system you can just submit each `uolcao` command individually and sequentially. Let's run each in sequence and review the results:
 
-#### Density of States
+#### Density of States: Total, Partial, and the Localization Index
 Run `uolcao -dos`.
 After a few seconds the job will finish and the directory contents will have changed substantially. You will see a set of files with a "gs_" prefix, there will be an "intermediate" link, some of the files that were in "inputs/" will have been copied to your project directory, etc. Let's consider all the changes.
 
