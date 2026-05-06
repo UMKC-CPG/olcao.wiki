@@ -20,10 +20,3 @@
 ## Tutorials:
    * [Hello World](https://github.com/UMKC-CPG/olcao/wiki/Tutorial:-Hello-World)
 
-## Testing Stage
-   * Item
-   *<details>
-<summary>Dropdown test!</summary>
-   * hello
-   * item
-</details>
